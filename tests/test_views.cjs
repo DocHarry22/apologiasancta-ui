@@ -22,7 +22,7 @@ function visitor(local='host'){
   callbacks.set(call,data=>{fetches.push(JSON.parse(data));env.window.sanctaReply(id,data)});
   proc.stdin.write([call,remote?'remote':local,...parts].join('\t')+'\n');
  }};
- const ctx=vm.createContext(env); for(const file of ['cases.js','tower.js','appearance.js','destinations.js','research.js','native.js','quiz.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','app.js'])vm.runInContext(read(file),ctx);
+ const ctx=vm.createContext(env); for(const file of ['cases.js','tower.js','appearance.js','destinations.js','research.js','native.js','quiz.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','debate.js','app.js'])vm.runInContext(read(file),ctx);
  const body=()=>elem('#arena').innerHTML;
  async function see(text){for(let i=0;i<120;i++){if(body().includes(text))return;await wait(40)}throw new Error('Missing '+text+' '+body().slice(0,150)+' last response '+JSON.stringify(fetches.at(-1)).slice(0,400)+' ERROR '+elem('#formError').textContent+' '+elem('#qerror').textContent)}
  function click(q,opts={}){const b={dataset:{q,...opts}};for(const fn of listeners.docclick)fn({target:{closest:s=>s==='[data-q]'?b:null}})}

@@ -1,6 +1,7 @@
 'use strict';
 const arena=(()=>{
  const clipCase=()=>route()[0]==='quiz'&&route()[1]==='clip'?byId(route()[2]):null;
+ let floor=null;
  let form='',last=null,filter='overall';
  try{const r=JSON.parse(sessionStorage.getItem('as.last.match'));if(Array.isArray(r?.players))last=r}catch{}
  const activeMatch=()=>ticket&&route()[0]==='quiz'&&route()[1]!=='path';
@@ -21,7 +22,7 @@ const arena=(()=>{
   const {rooms,tier,completed,track}=meta;
   const next=rooms[tier+1], c=byId(track[completed]);
   const back=mode==='test'?`<button class="link" data-q="study">${icon('back',18)} Review lesson</button>`:`<a class="link" href="#quiz">${icon('back',18)} Quiz rooms</a>`;
-  if(mode==='home')return skyline(meta,!!ticket);
+  if(mode==='home')return skyline(meta,!!ticket,floor);
   if(mode==='study')return lessonPage(meta);
   if(mode==='path')return `<div class="line">${back}<b>Title path</b></div>${TowerView.markup(meta)}
    <div class="buttons">${c?btn('study','Continue lesson '+icon('arrow'),'wide'):btn('rooms','Explore rooms','wide')}</div>
@@ -202,6 +203,33 @@ const arena=(()=>{
   try{window.Sancta.copy(msg);toast('Address and code copied')}
   catch{modal('Invite players',`<textarea readonly id="qinvite">${esc(msg)}</textarea>`);$('#qinvite').select()}
  }
+ function moveTower(cmd,keyboard=false){
+  const path=$('.stops');
+  if(mode!=='home'||!meta||!path||sheet.open)return;
+  const old=Number(path.dataset.start),max=meta.track.length-3;
+  const next=cmd==='locate'?Math.min(max,Math.max(0,meta.completed-1)):Math.min(max,Math.max(0,old+(cmd==='higher'?1:-1)));
+  if(old===next)return;
+  floor=next;
+  // Keep the page, header and quiz session mounted while changing the three visible gates.
+  const fragment=document.createElement('template');
+  fragment.innerHTML=skyline(meta,!!ticket,floor);
+  path.replaceWith(fragment.content.querySelector('.stops'));
+  if(!motionOff())$$('.stop').forEach((node,j)=>node.animate?.([{opacity:0,translate:'0 '+(old<next?-24:24)+'px'},{opacity:1,translate:'0 0'}],{duration:270,delay:40*j,fill:'backwards',easing:'ease-out'}));
+  if(keyboard)($(`.towerRail [data-q="${cmd}"]:enabled`)||$('.stops [data-q="lessons"]')).focus({preventScroll:true})
+ }
+ let touch;
+ document.addEventListener('touchstart',e=>{
+  touch=null;
+  if(mode!=='home'||sheet.open||e.touches.length!==1||!e.target.closest('.stops')||e.target.closest('.towerRail'))return;
+  const t=e.touches[0];touch=[t.clientX,t.clientY,e.timeStamp,e.target.closest('.stops')]
+ },{passive:true});
+ document.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+ document.addEventListener('touchend',e=>{
+  const start=touch;touch=null;
+  if(!start||e.touches.length||e.timeStamp-start[2]>750||start[3]!==$('.stops')||innerHeight<705)return;
+  const t=e.changedTouches[0],dy=t.clientY-start[1];
+  if(Math.abs(dy)>55&&Math.abs(dy)>1.8*Math.abs(t.clientX-start[0]))moveTower(dy<0?'higher':'lower')
+ },{passive:true});
  function click(e){
   const b=e.target.closest('[data-q]');
   if(!b||b.disabled||!$('#arena'))return;
@@ -211,6 +239,12 @@ const arena=(()=>{
    $('#arena').innerHTML='Opening rooms…';mount();return
   }
   if(!meta&&!model){toast('Loading your profile…');return}
+  if(mode==='home'&&meta&&cmd==='preview'){
+   const i=Number(b.dataset.id);
+   if(Number.isInteger(i)&&meta.track[i])previewStop(meta,i);
+   return
+  }
+  if(['locate','higher','lower'].includes(cmd)){moveTower(cmd,true);return}
   if(cmd==='lessons'){
    modal('Lessons',`<p class="small">Get both answers right to advance. You can review a passed lesson at any time.</p><div class="qrows">${meta.track.map((id,i)=>{
     const row=`<span class="qnum">${i+1}</span><div>${esc(byId(id).tag)}</div>${icon(i<meta.completed?'check':i===meta.completed?'next':'lock',16)}`;
@@ -273,7 +307,7 @@ const arena=(()=>{
  }
  function pause(){if(typeof cancelAnimationFrame==="function")TowerView.stop();epoch++;clearTimeout(timer);clearInterval(tick);acting=false}
  function mount(){
-  pause();mode=startMode();form='';signature='';scene='';meta=null;model=null;
+  pause();floor=null;mode=startMode();form='';signature='';scene='';meta=null;model=null;
   if(route()[0]==='quiz')tick=setInterval(clock,200);
   send(activeMatch()?'state':'info')
  }

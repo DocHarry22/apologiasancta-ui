@@ -8,7 +8,7 @@ const env={console,setTimeout(){},clearTimeout(){},scrollTo(){},scrollY:0,innerH
 const vmctx=vm.createContext(env);
 const run=(s)=>vm.runInContext(s,vmctx);
 run('const arena={pause(){},mount(){}}');
-for(const file of ['cases.js','appearance.js','destinations.js','research.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','app.js'])run(read(file));
+for(const file of ['cases.js','appearance.js','destinations.js','research.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','debate.js','app.js'])run(read(file));
 function go(hash){env.location.hash='#'+hash;callbacks.winhashchange()}
 function click(action,extra={}){const button={dataset:{action,...extra}};callbacks.docclick({target:{closest:s=>s==='[data-action]'?button:null}})}
 const ids=run('cases.map(c=>c.id)');
@@ -173,4 +173,36 @@ console.log('PASS Watch template logic in 4 themes, eight films, chapter times, 
  for(const cmd of ['check','download','cancel','install'])click('online-'+cmd);
  assert.deepEqual(sent,['online-check','online-download','online-cancel','online-install']);
  console.log('PASS 10 online update dialog states in 4 themes. Check, download, cancel and install dispatch without a folder.');
+}
+
+{
+ // Every possible route has three independent decisions. Exercise the same event
+ // dispatch and saved-state validation used when reopening a debate on Android.
+ run("state=defaults();state.notes={peter:'Keep this'};state.scores={john:2}");
+ let paths=0;
+ for(const id of ids){
+  go('debate/'+id);
+  const prompts=new Set();
+  for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<2;z++){
+   if(run('state.debates?.[route()[1]]?.a.length')===3)click('debate',{op:'retry'});
+   for(const [round,choice] of [x,y,z].entries()){
+    assert.match(el('main').innerHTML,new RegExp('Round '+(round+1)+' of 3'));
+    if(round===1)prompts.add(run('debate.turns(byId(route()[1]),state.debates[route()[1]].a)[1].q'));
+    assert(el('main').innerHTML.includes('data-choice="'+choice+'"'));
+    click('debate',{round,choice});
+    click('debate',{round,choice}); // stale click
+    run("state=studyStorage.read();render()");
+    assert.equal(run('state.debates[route()[1]].a.length'),round+1)
+   }
+   assert(el('main').innerHTML.includes([x,y,z].filter(v=>!v).length+'/3 this round · Best 3/3'));
+   assert(!el('main').innerHTML.includes('undefined'));paths++
+  }
+  assert.equal(prompts.size,3)
+ }
+ assert.equal(run('state.notes.peter'),'Keep this');assert.equal(run('state.scores.john'),2);
+ assert.equal(run("Object.keys(debate.clean({peter:{a:[1,2,2]},john:{a:[-1]},cross:{a:['<img>']},missing:{a:[]}})).length"),0);
+ assert.equal(run("debate.merge({peter:{a:[2]}},{peter:{a:[0,0,0]}}).peter.best"),3);
+ assert.equal(run("debate.merge({peter:{a:[2]}},{peter:{a:[0,0,0]}}).peter.a[0]"),2);
+ assert.equal(run("debate.merge({},{john:{a:[0,1]}}).john.a.length"),2);
+ console.log('PASS '+paths+' debate routes, 24 opening branches, reload after each answer, replay, best score, backup validation, merge and independent study scores.')
 }

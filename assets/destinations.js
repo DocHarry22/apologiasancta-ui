@@ -1,22 +1,39 @@
 'use strict';
 const lessonNames=['Peter and the keys','One God in three persons','Can good works earn salvation?','The communion of saints','The firstborn of creation','The evidence for the Cross','Jeremiah and the Christmas tree','Before the Council of Nicaea'];
-function skyline(meta,inMatch){
+function skyline(meta,inMatch,offset){
  const {rooms,tier,completed:n,track}=meta;
- const first=Math.max(0,Math.min(n-1,track.length-3));
+ const here=Math.max(0,Math.min(n-1,track.length-3)),first=offset??here;
+ const again=cases.find(c=>[1,2].includes(state.debates?.[c.id]?.a.length));
  const stops=[[69,72],[32,43],[72,15]];
  const path='M35 99 C28 84 70 85 69 72 S32 57 32 43 S72 32 72 15 S54 7 55 1';
  return `<div class="skyline">
  <a class="identity" href="#quiz/path" aria-label="View title path and preview climb">
  <span data-stamp>${stamp()}</span><span><b data-nick>${esc(displayName())}</b><small>${icon('practice',14)} ${rooms[tier].title}</small></span>
  <span class="journeyProgress">${n} / ${track.length} lessons<span><i style="width:${100*n/track.length}%"></i></span></span></a>
- <div class="stops" aria-label="Lesson path">
+ <div class="stops" role="group" aria-label="Lesson path" data-start="${first}">
+ <div class="towerRail higher">
+ <button aria-label="Higher lessons" data-q="higher" ${first>=track.length-3?'disabled':''}>${icon('down',20)}</button>
+ <button data-q="lessons" aria-label="View lesson list"><span aria-live="polite">${first+1}–${first+3} / ${track.length}</span></button></div>
+ ${first>0||first!==here?`<div class="towerRail lower">${first>0?`<button data-q="lower" aria-label="Lower lessons">${icon('down',20)}</button>`:''}${first!==here?'<button data-q="locate">My level</button>':''}</div>`:''}
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" class="glow"/><path d="${path}"/><path d="${path}" class="sparks"/></svg>
  ${stops.map(([x,y],j)=>{
   const i=first+j,c=byId(track[i]),status=i<n?'passed':i===n?'next':'locked';
-  return `<a href="${i<n?'#case/'+c.id+'/home':i===n?'#learn':'#quiz/path'}" style="left:${x}%;top:${y}%" class="stop ${status}" aria-label="${c.tag}, ${status}"><i>${icon(i===n?'book':i<n?'check':'lock',25)}</i><b>${esc(c.tag)}</b>${i===n?'<small>NEXT</small>':''}</a>`
+  return `<button data-q="preview" data-id="${i}" style="left:${x}%;top:${y}%" class="stop ${status}" aria-label="${c.tag}, ${status}"><i>${icon(i===n?'book':i<n?'check':'lock',25)}</i><b>${esc(c.tag)}</b>${i===n?'<small>NEXT</small>':''}</button>`
  }).join('')}</div>
  <section class="resume"><a href="${n===track.length?'#quiz/path':'#learn'}"><span>${n===track.length?'<small>ALL LESSONS PASSED</small>Scholar':`<small>LESSON ${String(n+1).padStart(2,'0')}</small>${lessonNames[n]}`}</span><b>${n===track.length?'Replay climb':'Continue'} ${icon('arrow',16)}</b></a>
- <a href="#quiz">${icon('quiz',18)} ${inMatch?'Return to quiz':'Join a quiz room'} ${icon('next',17)}</a></section></div>`
+ <div class="homeActions"><a href="#quiz">${icon('quiz',18)} ${inMatch?'Return to quiz':'Join a quiz room'}</a>
+ <a href="#debate/${again?.id||track[Math.min(n,track.length-1)]}">${icon('reply',18)} ${again?'Resume debate':'Debate'}</a></div></section></div>`
+}
+function previewStop(meta,i){
+ const {track,completed:n,rooms}=meta,c=byId(track[i]),locked=i>n,passed=i<n;
+ const prize=rooms.find(r=>r.need===i+1);
+ const goal=locked?`Finish ${i-n} more lesson${i-n===1?'':'s'} to unlock this check. Next up is ${esc(lessonNames[n])}.`:passed?'You passed this lesson. Revisit it whenever you like.':'Answer both questions correctly in one attempt to advance.';
+ modal(esc(c.tag),`<div class="meta">Lesson ${i+1} of ${track.length} · ${locked?'Locked':passed?'Passed':'Next'}</div>
+  <h3>${esc(lessonNames[i])}</h3><p>${esc(c.hinge)}</p>
+  <section class="block soft"><p>${goal}</p>${prize?`<b>${icon('crown',17)} ${passed?'Earned':'Reward'} · ${esc(prize.title)}</b><small class="prize">${esc(prize.name)} quiz room</small>`:''}</section>
+  <a class="btn wide" href="#learn${passed?'/'+c.id:''}">${locked?'Continue lesson '+(n+1):passed?'Review lesson':'Start lesson'} ${icon('arrow',17)}</a>
+  ${locked?'<a class="link" href="#quiz/path">See title path</a>':debate.link(c)}
+  <a class="link" href="#case/${c.id}/home">${icon('book',16)} Read argument and sources</a>`)
 }
 function shortRefs(rows){
  return rows.map(r=>`<a href="${esc(r.href)}" rel="noopener noreferrer" class="verse">${icon('book',17)}<span>${esc(r.title)}</span>${icon('next',16)}</a>`).join('')
@@ -36,6 +53,7 @@ function lessonPage(meta){
  <section class="sources"><h2>${icon('book',21)} Read the sources</h2>${shortRefs(refs)}</section>
  ${n<meta.completed?`<a class="btn wide" href="#learn">${icon('check',18)} Passed · Return to Learn</a>`:`<button data-q="lesson" class="btn wide">Take lesson check ${icon('arrow',18)}</button>`}
  <div class="line"><a class="link" href="#case/${c.id}/learn">Full argument ${icon('next',16)}</a><a class="link" href="#library">${icon('library',18)} All cases</a></div>
+ ${debate.link(c)}
  <details><summary>What will the check cover?</summary><p>${esc(c.hinge)}</p><p>${esc(c.long)}</p><p>${esc(c.limit)}</p><p>Get both answers right in the same attempt to progress.</p></details></article>`
 }
 function roomPage(meta,selected,form,last,filter){
@@ -53,6 +71,7 @@ function roomPage(meta,selected,form,last,filter){
  <button class="btn" data-q="enter">Join quiz ${icon('arrow',17)}</button></section>
  <div class="shortcuts"><button data-q="${canHost?'host':'enter'}">${icon('group',21)} ${canHost?'Host a room':'Enter code'} ${icon('next',15)}</button>
  <a href="#practice">${icon('practice',21)} Practise solo ${icon('next',15)}</a></div>
+ <a class="debateLink" href="#debate">${icon("reply",21)}<span>Debate simulator<small>8 cases · Play offline</small></span>${icon("next",17)}</a>
  ${form?`<div class="block qform" id="qform"><div class="line"><h3>${entering?'Join room':'Host a room'}</h3><button aria-label="Close form" class="icon" data-q="dismiss">${icon('close')}</button></div>
  ${entering?'':`<label>Choose a room<select id="roomSelect">${rooms.map((r,i)=>`<option value="${i}" ${i===selected?'selected':''} ${i>tier?'disabled':''}>${esc(r.name)}${i>tier?' · Locked':''}</option>`).join('')}</select></label>`}
  <label>Nickname<input id="qName" maxlength="22" autocomplete="off" placeholder="Your display name" value="${esc(state.name)}"></label>

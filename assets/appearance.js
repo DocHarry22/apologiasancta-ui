@@ -12,7 +12,7 @@ function owner(path=route()){
  const [page,id,via]=path;
  if(page==='case')return Object.hasOwn(navNames,via)?via:'learn';
  if(page==='library')return 'learn';
- if(['drill','practice'].includes(page))return 'quiz';
+ if(['drill','practice','debate'].includes(page))return 'quiz';
  return Object.hasOwn(navNames,page)?page:'home';
 }
 function skin(tab=owner()){return state.look.overrides[tab]||state.look.all||originals[tab]}

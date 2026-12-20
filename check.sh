@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 BT="${BT:-$SDK_ROOT/build-tools/36.0.0}"
-APK="${1:-ApologiaSancta-0.8.1.apk}"
+APK="${1:-ApologiaSancta-0.9.0.apk}"
 mkdir -p .build/test
 "$BT/apksigner" verify --verbose --print-certs "$APK"
 "$BT/zipalign" -c 4 "$APK"
@@ -31,6 +31,7 @@ for script in assets/*.js;do node --check "$script";done
 java -cp .build/test za.co.docheng.apologiasancta.local.UpgradeChecks
 java -cp .build/test za.co.docheng.apologiasancta.local.MediaChecks
 node tests/test.cjs
+if [[ ${JOURNEY_UI:-0} == 1 ]];then node tests/journey_ui.cjs;fi
 node tests/feed.cjs
 node tests/test_views.cjs
 node tests/test_motion.cjs ${2:-}

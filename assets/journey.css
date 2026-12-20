@@ -1,0 +1,50 @@
+/* Interactive controls inherit the current destination’s colour and type roles. */
+.towerRail{display:flex;position:absolute;left:1%;z-index:1;align-items:center;gap:1px;border-radius:28px;background:var(--glass);color:var(--brand);box-shadow:0 3px 16px #00181742;border:1px solid var(--rule)}
+.towerRail.higher{top:4%}
+.towerRail.lower{bottom:3%}
+.towerRail button{display:grid;place-items:center;min-width:44px;min-height:44px;font:700 12px DM,sans-serif;color:inherit}
+.towerRail button+button{padding-right:13px}
+.towerRail button:only-child{padding:0 12px}
+.towerRail.higher svg{transform:rotate(180deg)}
+.towerRail button:disabled{opacity:.4}
+.towerRail button:active,.stop:active i{scale:.93}
+.stops>svg{pointer-events:none}
+.stops .stop{background:transparent;border:none}
+.stops .stop:not(:disabled):active{transform:translate(-50%,-28px)}
+.stop.passed i{background:var(--tint)}
+.stops .stop b{padding-inline:9px;line-height:1.23;font-size:calc(13px * var(--read));overflow-wrap:anywhere}
+.stops .stop:focus-visible{outline:2px solid white;border-radius:12px}
+@media(min-height:705px){.stops,.stops button{touch-action:pinch-zoom}}
+.resume .homeActions{display:grid;grid-template-columns:1.22fr 1fr}
+.resume .homeActions a{justify-content:center;border:0;font:600 calc(12.5px * var(--read))/1.24 var(--body);padding:4px 5px;gap:7px;text-align:center}
+.resume .homeActions a:first-child{box-shadow:1px 0 var(--rule)}
+.homeActions svg{flex:none}
+.prize{display:block;margin-top:4px}
+a.debateLink{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);border-radius:var(--r);margin:10px 0;padding:11px 15px;color:var(--ink);background:var(--card);font-weight:700;font-size:calc(14px * var(--read))}
+.debateLink svg{flex:none;color:var(--brand)}
+.debateLink span{flex:1}
+.debateLink small{display:block;color:var(--soft);font-size:calc(12px * var(--read));font-weight:400}
+.debates{max-width:590px}
+.debateMeter{display:flex;gap:6px;margin:10px 0 17px}
+.debateMeter i{height:4px;border-radius:4px;background:var(--rule);flex:1}
+.debateMeter .filled{background:var(--brand)}
+.debateMeter .now{background:linear-gradient(90deg,var(--brand) 45%,var(--rule) 45%)}
+.challenger{margin:14px 0 18px;padding:16px 17px;background:linear-gradient(115deg,var(--tint),var(--card));border:1px solid var(--rule);border-radius:var(--r) var(--r) var(--r) 2px}
+.challenger b{display:flex;align-items:center;gap:7px;color:var(--brand);font-size:calc(12px * var(--read))}
+.challenger p{font:500 calc(16px * var(--read))/1.48 var(--serif);margin:7px 0 0}
+.debates details{border-top:1px solid var(--rule);padding:12px 0}
+.replyChoice{width:100%;display:flex;text-align:left;gap:12px;align-items:center;padding:13px;margin:9px 0;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:var(--r);font:500 calc(14px * var(--read))/1.43 var(--body);overflow-wrap:anywhere}
+.replyChoice b{display:grid;place-items:center;flex:none;background:var(--tint);color:var(--brand);width:30px;height:30px;border-radius:50%;font:700 13px DM,sans-serif}
+.replyChoice:is(:focus-visible,:active),.debateLink:active{border-color:var(--brand);background:var(--tint)}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-motion=off]) .challenger{animation:replyIn .25s ease-out}
+ @keyframes replyIn{from{opacity:.3;transform:translateY(7px)}}
+}
+@media(max-width:370px){
+ .stops .stop{width:41%}
+ .resume{padding-inline:10px}
+ .towerRail.lower{bottom:1%}
+ .resume .homeActions a{gap:4px}
+}
+.resume .homeActions a>svg{margin:0}
+:root[data-motion=off] .stops *{animation:none}

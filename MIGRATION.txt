@@ -1,1 +1,3 @@
-PASS 54 simulated separate-install migrations from 0.7.1 exports using scripts from the signed APKs, including lower counts and declining title import.
+PASS 54 simulated backup merges from ApologiaSancta-0.7.1.apk using scripts from signed APKs, including lower counts and declining title import.
+PASS 9 simulated same-origin Feed 0.8.1 upgrades with shared local storage, debate save, restart and export/restore. Native lesson counts simulated.
+PASS 54 simulated backup merges from ApologiaSancta-0.8.1.apk using scripts from signed APKs, including lower counts and declining title import.

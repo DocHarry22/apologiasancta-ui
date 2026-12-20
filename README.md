@@ -1,10 +1,17 @@
 # Apologia Sancta Feed · Android
 
-[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.8.1.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.9.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+
+## Stage 9 · Interactive Home and debate practice
+
+- Tap a tower gate to see the lesson, its requirements and any title or room it awards. Continue opens your actual next lesson. Revisit any passed gate without changing your record. Use the arrows or swipe up to explore higher levels, down to return. On short screens use the arrows so the page can scroll. Tap the numbers for the full list or **My level** to re-centre.
+- Choose **Home → Debate** for the current topic, or **Quiz → Debate simulator** to choose among eight cases. Pick a reply, defend it with a source and handle the follow-up. The Peter case branches into the personal commission, confession of faith and succession. Compare the [historical testimony](https://www.newadvent.org/fathers/0103303.htm) with [Catholic teaching](https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html) and [Westminster 25.6](https://www.opc.org/wcf.html).
+- These are scripted offline study drafts. Reference summaries work offline. Opening original sources needs internet. Each case saves the current round and best completed result. Reopen from Saved, the case, Learn or Quiz. JSON backups include this progress. Debate practice never grants lesson credit. Pass both lesson questions to advance.
+- The simulator follows the Quiz appearance. Home keeps its own appearance. To repeat the mobile simulation, install Playwright and run `CHROME=/path/to/chromium node tests/journey_ui.cjs`.
 
 ## Updating directly from Feed
 
-Install 0.8.1 over Feed 0.8.0 once from the link above or by running `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
+Feed 0.8.1 users can follow the steps below. For 0.8.0, install 0.9.0 from the link above or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
 
 1. Tap the Home bell or palette, then **App updates → Check updates**. No folder selection or Termux setup is required.
 2. When a newer signed version is available, save unfinished work and tap **Download & install**. Watch the progress bar or cancel. Checking contacts only the android-local GitHub release branch.
@@ -45,15 +52,15 @@ Use this standalone **android-local** branch only for Feed. It does not share an
 Build locally using JDK 21, Android SDK platform and Build Tools 36, Python 3, Node.js 20+, FFmpeg, OpenSSL and `@napi-rs/canvas` for the optional Canvas tests. Export `ANDROID_SDK_ROOT` and set `APOLOGIA_KEY_DIR` to the private directory containing local.p12 and pass outside the repository. Run from the checkout root.
 
 ```bash
-bash build.sh ApologiaSancta-0.8.1.apk
-bash check.sh ApologiaSancta-0.8.1.apk --draw
+bash build.sh ApologiaSancta-0.9.0.apk
+bash check.sh ApologiaSancta-0.9.0.apk --draw
 bash release.sh
-bash tests/release.sh ApologiaSancta-0.8.0.apk
+bash tests/release.sh ApologiaSancta-0.8.1.apk
 bash tests/installer.sh
 ```
 
 The most recent release is identified by `latest.txt` and its detached signature. The current installer resolves that record each time. For subsequent releases increment both manifest version fields and update the README direct download and build example. Run `bash publish.sh` to build, verify, commit and push from an authenticated local checkout. It requires a matching remote branch tip and refuses a different signing key. Review any new untracked source before publishing. No background service, paid hosting or GitHub Actions is needed. New changes appear after a maintainer publishes a release.
 
-`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.8.1.apk`.
+`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.9.0.apk`.
 
 **Test limits** — Development tests cover the APK signature, packaged videos, rendering logic, storage migration and local game engine. The separate browser layout test requires Chromium and Playwright. Update downloads used simulated transport with the real signed APK. Physical installation, Android permission dialogs, actual Android gestures and playback, live embeds, real Termux prompts and two-phone Wi-Fi were not verified.
