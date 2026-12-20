@@ -3,7 +3,7 @@ const lessonNames=['Peter and the keys','One God in three persons','Can good wor
 function skyline(meta,inMatch,offset){
  const {rooms,tier,completed:n,track}=meta;
  const here=Math.max(0,Math.min(n-1,track.length-3)),first=offset??here;
- const again=cases.find(c=>[1,2].includes(state.debates?.[c.id]?.a.length));
+ const again=cases.find(c=>debate.pending(state.debates?.[c.id]));
  const stops=[[69,72],[32,43],[72,15]];
  const path='M35 99 C28 84 70 85 69 72 S32 57 32 43 S72 32 72 15 S54 7 55 1';
  return `<div class="skyline">

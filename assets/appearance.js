@@ -1,4 +1,6 @@
 'use strict';
+// Android 11 emulator images can ship WebView 83.
+if(!Object.hasOwn)Object.defineProperty(Object,'hasOwn',{configurable:true,writable:true,value:(o,k)=>Object.prototype.hasOwnProperty.call(o,k)});
 const navNames={home:'Home',learn:'Learn',watch:'Watch',research:'Research',quiz:'Quiz',saved:'Saved'};
 const originals={home:'tower',learn:'manuscript',watch:'galaxy',research:'galaxy',quiz:'arena',saved:'tower'};
 const styles={tower:['Sacred Tower','#062622','#f8ca66'],manuscript:['Manuscript','#fcf6eb','#880e20'],galaxy:['Galaxy','#080f27','#69efff'],arena:['Arena','#f8faff','#0b46ef']};

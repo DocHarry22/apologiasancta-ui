@@ -32,7 +32,7 @@ const TowerArt=(()=>{
   function orb(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
   function glow(x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,175,44,0)');orb(x,y,r,g)}
   function box(x,y,w,h,r,bg,stroke,lw=1){
-   c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=bg;c.fill();
+   c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fillStyle=bg;c.fill();
    if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
   }
   function text(s,x,y,size,color,serif=false,anchor='center'){

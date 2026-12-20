@@ -1,8 +1,34 @@
 # Apologia Sancta Feed · Android
 
-[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.9.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.10.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
 
-## Stage 9 · Interactive Home and debate practice
+## Stage 10 · Debate Simulator
+
+Open **Quiz → Debate simulator**, choose an opponent and pick a case. You can also enter from a lesson, a saved case or the interactive tower. The same simulator handles a new conversation, a v0.9.0 conversation and a saved review.
+
+| Practice position | Specific question | Starting point |
+| --- | --- | --- |
+| Protestant, using a Reformed confession | Peter, justification or intercession | [Westminster 25, 11 and 21](https://www.opc.org/wcf.html) |
+| Muslim | What do the sources say about Jesus’ death? | [Qur’an 4:157–158](https://quran.com/4/157) and 1 Corinthians 15 |
+| Atheist | Was belief in Christ’s divinity invented in 325? | [Ignatius, Ephesians 18](https://www.newadvent.org/fathers/0104.htm) |
+| Jehovah’s Witness | Does John 17:3 exclude the Son? | John 17 and John 20, with the Witness reading linked in the case |
+| Historical heresies | A reconstructed Arian argument about the Son | Colossians 1 and CCC 241–242 |
+| Biblical sceptic | How does Jeremiah’s description apply to a modern decoration? | Jeremiah 10 and Luke 2 |
+
+The examples are authored practice positions. A person may disagree with the example assigned to their group. Source notes, alternative replies and the reasoning behind each mark are available offline. Opening an original external document needs a connection.
+
+### Assessment
+
+The original exchange still earns up to 3 points. Select **Complete assessment** after the follow-up to add five choices. The scorecard gives up to 8 points across seven criteria. Argument strength earns one point for a responsive opening and one for selecting evidence that answers the actual branch question. Logical consistency earns one for the follow-up. Biblical accuracy, historical evidence, Catholic doctrinal accuracy, clarity and charity each earn one. Open any score row to see the supporting reason and source. The [charity check](https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_8/iii_offenses_against_truth.html) asks you to give the other person a fair hearing. Writing a reply remains an ungraded, temporary rehearsal. Practice leaves lesson scores, titles and multiplayer results unchanged.
+
+The device saves answer indices after each choice. The original best out of 3 stays separate. The first, strongest and eight most recent completed assessments are retained per case, with duplicates counted once. Reopen a case to reconstruct the exchange, inspect missed evidence and retry. A separate one-question recall exercise opens 24 hours after the first saved assessment, using the device clock. A JSON export includes these records and recall. Merging preserves an unfinished local exchange if both copies have work in progress.
+
+### Release evidence
+
+The previous Android source was [a2a6f6d](https://github.com/DocHarry22/apologiasancta-ui/commit/a2a6f6da9fe222060657b03f54808ab0a5ac252a). [Source file hashes](SOURCE.sha256) include all packaged assets, Java, manifest, resources, media source, licences, tests and scripts. [Release hashes](STAGE10.sha256) cover that inventory, build checks, migrations, emulator report, installer, release metadata and the APK. Run `sha256sum -c SOURCE.sha256 && sha256sum -c STAGE10.sha256` from this revision. [Emulator evidence and limits](EMULATOR.txt) are separate from [simulated migrations](MIGRATION.txt).
+
+
+### Interactive Home and debate practice
 
 - Tap a tower gate to see the lesson, its requirements and any title or room it awards. Continue opens your actual next lesson. Revisit any passed gate without changing your record. Use the arrows or swipe up to explore higher levels, down to return. On short screens use the arrows so the page can scroll. Tap the numbers for the full list or **My level** to re-centre.
 - Choose **Home → Debate** for the current topic, or **Quiz → Debate simulator** to choose among eight cases. Pick a reply, defend it with a source and handle the follow-up. The Peter case branches into the personal commission, confession of faith and succession. Compare the [historical testimony](https://www.newadvent.org/fathers/0103303.htm) with [Catholic teaching](https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html) and [Westminster 25.6](https://www.opc.org/wcf.html).
@@ -11,7 +37,7 @@
 
 ## Updating directly from Feed
 
-Feed 0.8.1 users can follow the steps below. For 0.8.0, install 0.9.0 from the link above or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
+Feed 0.8.1 and 0.9.0 users can follow the steps below. For 0.8.0, install 0.10.0 from the link above or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
 
 1. Tap the Home bell or palette, then **App updates → Check updates**. No folder selection or Termux setup is required.
 2. When a newer signed version is available, save unfinished work and tap **Download & install**. Watch the progress bar or cancel. Checking contacts only the android-local GitHub release branch.
@@ -52,15 +78,17 @@ Use this standalone **android-local** branch only for Feed. It does not share an
 Build locally using JDK 21, Android SDK platform and Build Tools 36, Python 3, Node.js 20+, FFmpeg, OpenSSL and `@napi-rs/canvas` for the optional Canvas tests. Export `ANDROID_SDK_ROOT` and set `APOLOGIA_KEY_DIR` to the private directory containing local.p12 and pass outside the repository. Run from the checkout root.
 
 ```bash
-bash build.sh ApologiaSancta-0.9.0.apk
-bash check.sh ApologiaSancta-0.9.0.apk --draw
+bash build.sh ApologiaSancta-0.10.0.apk
+JOURNEY_UI=1 bash check.sh ApologiaSancta-0.10.0.apk --draw
 bash release.sh
-bash tests/release.sh ApologiaSancta-0.8.1.apk
+bash tests/release.sh ApologiaSancta-0.9.0.apk
 bash tests/installer.sh
+node tests/watch_ui.cjs
+node tests/migration.cjs ApologiaSancta-0.9.0.apk ApologiaSancta-0.10.0.apk
 ```
 
 The most recent release is identified by `latest.txt` and its detached signature. The current installer resolves that record each time. For subsequent releases increment both manifest version fields and update the README direct download and build example. Run `bash publish.sh` to build, verify, commit and push from an authenticated local checkout. It requires a matching remote branch tip and refuses a different signing key. Review any new untracked source before publishing. No background service, paid hosting or GitHub Actions is needed. New changes appear after a maintainer publishes a release.
 
-`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.9.0.apk`.
+`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.10.0.apk`.
 
 **Test limits** — Development tests cover the APK signature, packaged videos, rendering logic, storage migration and local game engine. The separate browser layout test requires Chromium and Playwright. Update downloads used simulated transport with the real signed APK. Physical installation, Android permission dialogs, actual Android gestures and playback, live embeds, real Termux prompts and two-phone Wi-Fi were not verified.

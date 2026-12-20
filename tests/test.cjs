@@ -206,3 +206,68 @@ console.log('PASS Watch template logic in 4 themes, eight films, chapter times, 
  assert.equal(run("debate.merge({},{john:{a:[0,1]}}).john.a.length"),2);
  console.log('PASS '+paths+' debate routes, 24 opening branches, reload after each answer, replay, best score, backup validation, merge and independent study scores.')
 }
+
+{
+ // Enumerate the existing branches crossed with every pattern of five checks.
+ run("state=defaults(); state.notes.peter='My note'; state.scores.john=2;persist()");
+ go('debate');
+ for(const p of ['Protestant','Muslim','Atheist','Jehovah’s Witness','Historical heresies','Biblical sceptic'])assert(el('main').innerHTML.includes(p));
+ for(const p of ['reformed','muslim','atheist','witness','historical','sceptic']){
+  go('debate/position/'+p);
+  assert.equal((el('main').innerHTML.match(/class="debateCase"/g)||[]).length,p==='reformed'?3:1)
+ }
+ const coverage=run(`(()=>{
+  let total=0;
+  for(const c of cases)for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<2;k++){
+   const steps=debate.extended(c,[i,j,k]);
+   if(steps.length!==8||!steps.every(t=>t.ref?.href.startsWith('https://')&&t.ref.note.length>10&&t.why.length>18&&new Set(t.options).size===t.options.length))throw Error(c.id);
+   for(let mask=0;mask<32;mask++){
+    const a=[i,j,k,...Array.from({length:5},(_,n)=>mask>>n&1)];
+    const marks=debate.assess(a);
+    if(marks.length!==7||marks.reduce((n,r)=>n+r.points,0)!==a.filter(v=>!v).length||marks[5].points!==1-a[6]||marks[6].points!==1-a[7])throw Error('marks');
+    total++
+   }
+  }return total
+ })()`);
+ assert.equal(coverage,4608);
+ for(const id of ids){
+  go('debate/'+id);
+  for(const [round,choice] of [0,0,0].entries())click('debate',{round,choice});
+  click('debate',{op:'assess'});
+  for(let i=0;i<5;i++){
+   click('debate',{round:3+i,choice:i===4?1:0});click('debate',{round:3+i,choice:0});
+   run('state=studyStorage.read();render()');
+   assert.equal(run('state.debates[route()[1]].more.length'),i+1)
+  }
+  assert.match(el('main').innerHTML,/7\/8/);
+  assert.match(el('main').innerHTML,/Charity <b>0 \/ 1/);
+  assert.match(el('main').innerHTML,/Clarity <b>1 \/ 1/);
+  click('debate',{op:'past',index:0});assert.match(el('#sheet').innerHTML,/CCC 2478/);click('close');
+  click('debate',{op:'retry'});
+  for(let i=0;i<8;i++){if(i===3)click('debate',{op:'assess'});click('debate',{round:i,choice:0})}
+  assert.match(el('main').innerHTML,/Best 8\/8/);
+  assert.equal(run('state.debates[route()[1]].records.length'),2)
+ }
+ assert.equal(run("state.notes.peter"),'My note');assert.equal(run('state.scores.john'),2);
+ assert.equal(run("debate.merge(state.debates,state.debates).peter.records.length"),2);
+ assert.equal(run("debate.clean({john:{a:[0,0,1],more:[0,2],records:[{at:1,answers:[0]},{at:5,answers:[0,0,0,0,0,0,0,2]}]}}).john.records.length"),0);
+ assert.equal(run("debate.clean({peter:{a:[1,2,1],more:[0,2]}}).peter.more"),undefined);
+ assert.equal(run("debate.merge({john:{a:[0,1,1],more:[0,1]}},state.debates).john.more.length"),2);
+ assert.equal(run("debate.clean({peter:{a:[],records:Array.from({length:10},(_,i)=>({at:i+1,answers:[0,0,0,0,0,0,0,0]}))}}).peter.records.length"),10);
+ console.log('PASS Six positions, 4,608 scored paths, all seven dimensions, source coverage, independent charity and clarity, reassessment, stale tap, merge and restart checks.');
+}
+
+{
+ for(const id of ids){
+  go('debate/'+id);
+  click('debate',{op:'recall',choice:'1'});
+  assert.equal(run("state.debates[route()[1]].recall"),undefined);
+  run('state.debates[route()[1]].records[0].at=Date.now()-86401000;persist();render()');
+  assert.match(el('main').innerHTML,/Delayed recall/);
+  click('debate',{op:'recall',choice:'1'});click('debate',{op:'recall',choice:'0'});
+  run('state=studyStorage.read();render()');
+  assert.equal(run("state.debates[route()[1]].recall"),1);
+  assert.match(el('main').innerHTML,/Best 8\/8/);
+ }
+ console.log('PASS All eight delayed recall gates with simulated time, persistent single submission and no change to debate best.');
+}

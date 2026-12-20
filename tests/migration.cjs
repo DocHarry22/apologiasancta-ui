@@ -22,6 +22,47 @@ function boot(files,passed,data={}){
  }};
 }
 (async()=>{
+ if(process.argv[2].endsWith('0.9.0.apk')){
+  const ids=['peter','john','grace','saints','firstborn','cross','christmas','nicaea'];
+  let probes=0;
+  for(let n=0;n<=8;n++){
+   const saved={},old=boot(a,n,saved);
+   old.run("state.name='Pilgrim';state.scores.grace=2;state.notes.peter='Keys';state.saved=['grace'];state.look=appearance({all:'galaxy',overrides:{quiz:'arena',home:'tower'}});persist()");
+   saved['apologia.watch.v1']=JSON.stringify({items:[],stars:['cross']});
+   for(const id of ids){
+    old.run("location.hash='#debate/"+id+"'");
+    const full=[n%3,(n+1)%3,n%2];
+    for(let stage=0;stage<=3;stage++){
+     const entry={a:full.slice(0,stage),best:3,seed:4};
+     old.run("state.debates={"+id+":"+JSON.stringify(entry)+"};persist()");
+     const copy={...saved},now=boot(b,n,copy);
+     now.run("location.hash='#debate/"+id+"';render()");
+     assert.equal(now.run("JSON.stringify(state)"),old.run("JSON.stringify(state)"));
+     const inspect="JSON.stringify(debate.turns(byId(route()[1]),state.debates[route()[1]].a))";
+     assert.equal(now.run(inspect),old.run(inspect));
+     assert.deepEqual(copy,saved);
+     for(let r=stage;r<3;r++)now.run("debate.act({round:"+r+",choice:"+full[r]+"})");
+     now.run("debate.act({op:'assess'});debate.act({round:3,choice:1});exportData()");
+     const resumed=boot(b,n,copy);
+     resumed.run("location.hash='#debate/"+id+"';render()");
+     assert.equal(resumed.run("state.debates[route()[1]].more[0]"),1);
+     for(let r=4;r<8;r++)resumed.run("debate.act({round:"+r+",choice:0})");
+     assert.equal(resumed.count(),n);
+     assert.equal(resumed.run("state.debates[route()[1]].best"),3);
+     assert.equal(resumed.run("skin('quiz')"),'arena');
+     assert.equal(resumed.run("state.notes.peter"),'Keys');
+     assert.equal(resumed.run("state.scores.grace"),2);
+     assert.equal(copy['apologia.watch.v1'],saved['apologia.watch.v1']);
+     resumed.run('exportData()');
+     const restored=boot(b,n);await restored.restore(resumed.backup(),true);
+     assert.equal(restored.run("state.debates."+id+".records[0].answers.join('')"),full.join('')+'10000');
+     probes++;
+    }
+   }
+  }
+  console.log('PASS '+probes+' simulated v0.9.0 in-place upgrades across 9 lesson levels, 8 cases and all 4 exchange states. Original questions, choices, scores, notes, themes, Watch storage, resumed assessment and restored history checked.');
+ }
+
  if(process.argv[2].endsWith('0.8.1.apk')){
   for(let i=0;i<=8;i++){
    const storage={},old=boot(a,i,storage);

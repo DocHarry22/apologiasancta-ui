@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 BT="${BT:-$SDK_ROOT/build-tools/36.0.0}"
-APK="${1:-ApologiaSancta-0.9.0.apk}"
+APK="${1:-ApologiaSancta-0.10.0.apk}"
 mkdir -p .build/test
 "$BT/apksigner" verify --verbose --print-certs "$APK"
 "$BT/zipalign" -c 4 "$APK"

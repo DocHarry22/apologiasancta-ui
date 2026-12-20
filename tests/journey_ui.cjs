@@ -25,7 +25,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/s
   const go=async hash=>{await page.evaluate(h=>location.hash=h,hash);await page.waitForFunction(h=>document.documentElement.dataset.page===h,hash.split('/')[0])};
   async function click(s){
    const el=page.locator(s).first();
-   await el.scrollIntoViewIfNeeded();
+   await el.waitFor({state:"visible"});await el.evaluate(node=>node.scrollIntoView({block:"center",behavior:"instant"}));
    const {x,y}=await el.evaluate(node=>{
     const r=node.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
     if(!node.contains(document.elementFromPoint(x,y)))throw Error('Control obscured '+node.outerHTML.slice(0,80));
@@ -70,6 +70,42 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/s
   assert.match(await page.innerText('main'),/2\/3 this round/);
   await click('.debates [data-op=retry]');for(let i=0;i<3;i++)await click('[data-choice="0"]');
   assert.match(await page.innerText('main'),/Best 3\/3/);
+  // The legacy exchange remains available. A separate assessment can resume across a restart.
+  await click('[data-op=assess]');await click('[data-choice="0"]');await page.reload();
+  await page.waitForSelector('.replyChoice');assert.match(await page.innerText('main'),/Check 2 of 5/i);
+  await go('home');await page.waitForSelector('.homeActions');
+  assert.match(await page.innerText('.homeActions'),/Resume debate/);
+  await click('.homeActions a[href^="#debate/"]');await page.waitForSelector('.replyChoice');
+  for(let i=0;i<4;i++)await click('[data-choice="'+(i===3?1:0)+'"]');
+  assert.match(await page.innerText('.report'),/Charity\s*0 \/ 1/);
+  await click('.report>details:last-child>summary');
+  await click('.report>details:last-child .reason:last-child>summary');
+  assert.match(await page.innerText('.report'),/fair reading/);
+  await click('.past summary');await click('[data-op=past]');assert.match(await page.innerText('dialog'),/7\/8/);
+  await click('dialog [data-action=close]');
+  for(const hash of ['debate','debate/peter']){
+   await go(hash);await page.waitForSelector(hash==='debate'?'.positions':'.report');
+   for(const width of [320,412]){
+    await page.setViewportSize({width,height:760});
+    for(const theme of ['arena','manuscript','tower','galaxy']){
+     const size=await page.evaluate(({theme,width})=>{
+      state.look=appearance({overrides:{quiz:theme}});state.size=width===320?'larger':'normal';applyTheme();
+      return [document.documentElement.dataset.theme,document.documentElement.scrollWidth]
+     },{theme,width});assert.deepEqual(size,[theme,width]);
+     if(process.env.CAPTURE&&width===412&&theme==='tower'){
+      await page.evaluate(()=>scrollTo(0,0));
+      await page.screenshot({path:'.build/'+(hash==='debate'?'hub':'score')+'.png'});
+     }
+    }
+   }
+  }
+  await go('debate');await page.waitForSelector('.positions');
+  await click('a[href="#debate/position/muslim"]');await page.waitForSelector('.debateCase a[href="#debate/cross"]');
+  assert.equal(await page.locator('.debateCase').count(),1);
+  await click('.debateCase a');await page.waitForSelector('.challenger');
+  assert.match(await page.innerText('.challenger'),/Qur’an/);
+  console.log('PASS Chromium offline filtering, assessment reload, Home resume, 7/8 report, CCC explanation, saved history, four Quiz themes, 320 and 412 px with text scaling.');
+
   await page.evaluate(()=>stage=8);await go('home');await page.waitForSelector('.stop.passed');await click('.stop.passed');
   assert.match(await page.innerText('dialog'),/passed this lesson/);
   await click('dialog .btn');await page.waitForSelector('.lesson');assert.equal(await page.locator('[data-q=lesson]').count(),0);

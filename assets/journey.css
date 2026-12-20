@@ -48,3 +48,34 @@ a.debateLink{display:flex;align-items:center;gap:12px;border:1px solid var(--rul
 }
 .resume .homeActions a>svg{margin:0}
 :root[data-motion=off] .stops *{animation:none}
+
+.positions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 20px}
+.positions a{display:flex;flex-direction:column;align-items:flex-start;gap:9px;justify-content:center;padding:12px 13px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:700 calc(13px * var(--read))/1.24 var(--body);border-radius:var(--r)}
+.positions a svg{color:var(--brand)}
+.positions a[aria-current]{background:var(--cta);color:var(--oncta)}
+.positions a[aria-current] svg{color:inherit}
+@media(min-width:530px){.positions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.debateCase{border-bottom:1px solid var(--rule);padding:4px 0 13px}
+.debateCase p.small,.debates p.small{font-size:calc(13px * var(--read))}
+.debateCase p{margin:3px 4px 0}
+.challenger p.voice{color:var(--soft);font:400 calc(13px * var(--read))/1.5 var(--body);padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.report{overflow:hidden;border:1px solid var(--rule);border-radius:var(--r);background:var(--card);margin-bottom:15px}
+.report>details{padding:0 13px}
+.report>details:first-child{border-top:0}
+.report>details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;font:700 calc(14px * var(--read))/1.4 var(--body)}
+.report summary b{flex:none;color:var(--brand);background:var(--tint);border-radius:18px;padding:4px 11px}
+.report summary b:after{content:' +'}
+.report [open]>summary b:after{content:' −'}
+details.reason{padding:10px 0;margin-top:5px;border-top:1px dashed var(--rule)}
+details.reason summary{color:var(--brand);font-size:calc(13px * var(--read))}
+.past .link{display:flex;font-size:calc(13px * var(--read))}
+.debates summary,.report summary{cursor:pointer}
+
+/* WebViews predating dynamic viewport units. */
+@supports not (height:100dvh){
+ body{min-height:100vh}
+ .skyline{min-height:max(546px,calc(100vh - var(--tail) - var(--cap) - 20px))}
+ #sheet{max-height:88vh}
+ .tw-window{height:clamp(310px,53vh,610px)}
+ .starField{height:clamp(304px,39.5vh,490px)}
+}

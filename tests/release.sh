@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BT="${BT:-${ANDROID_SDK_ROOT:?}/build-tools/36.0.0}"
-prior="${1:-ApologiaSancta-0.8.1.apk}"
+prior="${1:-ApologiaSancta-0.9.0.apk}"
 read -r code ver digest < latest.txt
 apk="ApologiaSancta-$ver.apk"
 test "$(sha256sum "$apk"|cut -d' ' -f1)" = "$digest"

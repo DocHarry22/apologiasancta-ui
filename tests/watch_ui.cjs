@@ -50,7 +50,12 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/s
   await page.waitForSelector('.tabs');assert(page.url().endsWith('#case/peter/watch'));
   await click('.wFrom');await page.waitForSelector('.wShelf,.watchShelf');
   await op('select');await page.waitForSelector('.wCover.wgrace');
-  await click('a[href="#drill/grace"]');await page.waitForSelector('.opt');
+  await click('a[href="#drill/grace"]');await page.waitForSelector('#draft');
+  assert(page.url().endsWith('#drill/grace'));
+  await page.fill('#draft','Grace comes first.');
+  await click('[data-action="reveal"]');await page.waitForSelector('#comparison');
+  await click('[data-action="begin"]');await page.waitForSelector('.opt');
+  assert.equal(await page.locator('.opt').count(),3);
   await click('.mobile [href="#watch"]');await page.waitForSelector('.watchShelf');
   console.log('PASS Chapter seek and resume dispatch, restart, bookmark, Saved link, case link and practice quiz');
   await op('new');await page.fill('#wUrl','javascript:alert(1)');await op('commit');
