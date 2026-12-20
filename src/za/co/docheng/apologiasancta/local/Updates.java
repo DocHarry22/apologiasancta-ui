@@ -11,7 +11,7 @@ import android.provider.DocumentsContract;
 import java.io.*;
 import java.util.*;
 
-/** Local, opt-in update inbox. No network endpoint and no silent installer. */
+/** Optional local folder notifications, independent of manual GitHub checks. */
 final class Updates {
     static final int JOB=721, NOTICE=722;
     static final String CHANNEL="apk_updates", FOLDER="folder";

@@ -24,6 +24,7 @@ public final class MainActivity extends Activity {
     private volatile String pendingToken;
     private volatile Uri pendingUri;
     private SharedPreferences recovery;
+    private OnlineUpdates online;
     private boolean showUpdates;
     private boolean pageReady;
     private boolean ime;
@@ -42,6 +43,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state){
         super.onCreate(state);
+        online=new OnlineUpdates(this,this::refreshOnline);
         recovery=getSharedPreferences("study_recovery",MODE_PRIVATE);
         final SharedPreferences db=getSharedPreferences(Progress.FILE,MODE_PRIVATE);
         game=new Game(new Progress(new Progress.Store(){
@@ -237,6 +239,9 @@ public final class MainActivity extends Activity {
     private void keyboard(){
         if(pageReady&&!stopped)web.evaluateJavascript("window.sanctaKeyboard&&window.sanctaKeyboard("+ime+")",null);
     }
+    private void refreshOnline(){
+        if(!stopped&&pageReady)web.evaluateJavascript("window.onlineChanged&&window.onlineChanged()",null);
+    }
     private void refreshUpdates(){
         if(stopped||!pageReady)return;
         web.evaluateJavascript("window.inboxChanged&&window.inboxChanged("+showUpdates+")",null);
@@ -251,6 +256,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume(){
         super.onResume();
+        online.visible(true);
         if(web!=null){
             web.onResume();
             if(!Updates.folder(this).isEmpty()){
@@ -261,6 +267,7 @@ public final class MainActivity extends Activity {
         }
     }
     @Override protected void onPause(){
+        online.visible(false);
         if(web!=null)web.onPause();
         super.onPause();
     }
@@ -360,12 +367,14 @@ public final class MainActivity extends Activity {
                 edit.apply();return true;
             }catch(Exception e){return false;}
         }
+        @JavascriptInterface public String onlineStatus(){return online.status();}
         @JavascriptInterface public String updateStatus(){return Updates.status(MainActivity.this);}
         @JavascriptInterface public void updateAction(String action){
             runOnUiThread(()->{
                 if(stopped)return;
                 try{
-                    if("folder".equals(action)){
+                    if(action!=null&&action.startsWith("online-")){online.action(action.substring(7));}
+                    else if("folder".equals(action)){
                         startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION),TREE);
                     }else if("off".equals(action)){
@@ -403,6 +412,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int req,int result,Intent intent){
         super.onActivityResult(req,result,intent);
+        if(online.result(req,result))return;
         Uri target=result==RESULT_OK&&intent!=null?intent.getData():null;
         if(target!=null&&!"content".equals(target.getScheme()))target=null;
         if(req==MEDIA){mediaChosen(target);return;}
@@ -435,7 +445,7 @@ public final class MainActivity extends Activity {
         }
     }
     @Override protected void onDestroy(){
-        stopped=true;watcher.shutdownNow();lan.close();local.shutdownNow();outgoing.shutdownNow();
+        stopped=true;online.stop();watcher.shutdownNow();lan.close();local.shutdownNow();outgoing.shutdownNow();
         if(chooser!=null)chooser.onReceiveValue(null);
         if(web!=null){web.removeJavascriptInterface("Sancta");web.stopLoading();web.destroy();}
         super.onDestroy();

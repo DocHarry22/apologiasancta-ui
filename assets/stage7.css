@@ -58,3 +58,14 @@ main{overflow-wrap:anywhere}
  .shortcuts>*{padding:5px}
  .shortcuts svg:last-child{display:none}
 }
+
+.updateCard{border:1px solid var(--rule);border-radius:var(--r);padding:16px;background:var(--paper)}
+.updateCard .line{font-size:13px;justify-content:space-between;gap:8px}
+.updateCard .line small{font:700 12px DM,sans-serif;background:var(--tint);color:var(--brand);padding:6px 9px;border-radius:10px}
+.updateCard h3{font:700 calc(18px * var(--read)) var(--serif);margin-top:16px}
+.updateCard[data-state="error"] h3{color:var(--error)}
+.updateCard progress{display:block;width:100%;accent-color:var(--brand);height:12px;margin-bottom:5px}
+.updateActions{display:grid;gap:9px;margin-top:12px}
+.updateActions:empty{display:none}
+.folderOption{margin-top:12px;border-top:1px solid var(--rule)}
+.folderOption summary{min-height:46px;color:var(--brand)}

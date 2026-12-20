@@ -39,6 +39,7 @@ function themeMenu(){
  <h3>Choose by tab</h3>${Object.entries(navNames).map(([id,title])=>`<label class="line skinRow">${title}
  <select data-skin="${id}"><option value="">Default · ${styles[state.look.all||originals[id]][0]}</option>${options(id)}</select></label>`).join('')}
  <div class="buttons"><button class="btn outline" data-action="resetMix">Original mix</button><button class="btn" data-action="close">Done</button></div>
+ <button class="link" data-action="inbox">${icon("bell",17)} App updates</button>
  <button class="link" data-action="settings">Profile and backup ${icon('next',16)}</button>`);
 }
 function changeTheme(tab,choice){

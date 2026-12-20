@@ -1,6 +1,19 @@
 # Apologia Sancta Feed · Android
 
-[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.8.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.8.1.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+
+## Updating directly from Feed
+
+Install 0.8.1 over Feed 0.8.0 once from the link above or by running `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
+
+1. Tap the Home bell or palette, then **App updates → Check updates**. No folder selection or Termux setup is required.
+2. When a newer signed version is available, save unfinished work and tap **Download & install**. Watch the progress bar or cancel. Checking contacts only the android-local GitHub release branch.
+3. If prompted, allow installs from **Apologia Sancta Feed**, return and confirm **Update** in Android. If you leave during download, reopen App updates and choose **Install update**. After a restart, check again to find a verified cached file.
+4. Use **Local APK folder** only if you want separate notifications for files already on the phone.
+
+A release must have a valid signature from the installed Feed certificate and a higher Android version code. Feed checks the exact APK digest, application ID, version name, code and certificate before it gives Android a temporary read grant. It has no silent-install path. See [Android installation permissions](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls()).
+
+## Watch and compete
 
 Use **Watch → Open swipe feed**. Swipe up for another argument. Tap the picture to pause, seek with the slider or choose Unmute. The eight original 35-second videos are captioned and have instrumental music. Reduced motion starts videos paused and disables automatic advance.
 
@@ -32,14 +45,15 @@ Use this standalone **android-local** branch only for Feed. It does not share an
 Build locally using JDK 21, Android SDK platform and Build Tools 36, Python 3, Node.js 20+, FFmpeg, OpenSSL and `@napi-rs/canvas` for the optional Canvas tests. Export `ANDROID_SDK_ROOT` and set `APOLOGIA_KEY_DIR` to the private directory containing local.p12 and pass outside the repository. Run from the checkout root.
 
 ```bash
-bash build.sh ApologiaSancta-0.8.0.apk
-bash check.sh ApologiaSancta-0.8.0.apk --draw
+bash build.sh ApologiaSancta-0.8.1.apk
+bash check.sh ApologiaSancta-0.8.1.apk --draw
 bash release.sh
+bash tests/release.sh ApologiaSancta-0.8.0.apk
 bash tests/installer.sh
 ```
 
 The most recent release is identified by `latest.txt` and its detached signature. The current installer resolves that record each time. For subsequent releases increment both manifest version fields and update the README direct download and build example. Run `bash publish.sh` to build, verify, commit and push from an authenticated local checkout. It requires a matching remote branch tip and refuses a different signing key. Review any new untracked source before publishing. No background service, paid hosting or GitHub Actions is needed. New changes appear after a maintainer publishes a release.
 
-`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.8.0.apk`.
+`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.8.1.apk`.
 
-**Test limits** — Development tests cover the APK signature, packaged videos, rendering logic, storage migration and local game engine. The separate browser layout test requires Chromium and Playwright. Physical installation, actual Android gestures and playback, live embeds, real Termux prompts and two-phone Wi-Fi were not verified.
+**Test limits** — Development tests cover the APK signature, packaged videos, rendering logic, storage migration and local game engine. The separate browser layout test requires Chromium and Playwright. Update downloads used simulated transport with the real signed APK. Physical installation, Android permission dialogs, actual Android gestures and playback, live embeds, real Termux prompts and two-phone Wi-Fi were not verified.

@@ -6,7 +6,13 @@ SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 BT="${BT:-$SDK_ROOT/build-tools/36.0.0}"
 JAR="${JAR:-$SDK_ROOT/platforms/android-36/android.jar}"
 KEYDIR="${APOLOGIA_KEY_DIR:-$HOME/.apologia-feed-signing}"
-out="${1:-ApologiaSancta-0.8.0.apk}"
+read -r code version < <(python3 - <<'VERSION'
+from xml.etree import ElementTree
+m=ElementTree.parse("AndroidManifest.xml").getroot()
+print(*(m.get('{http://schemas.android.com/apk/res/android}version'+k) for k in ['Code','Name']))
+VERSION
+)
+out="${1:-ApologiaSancta-$version.apk}"
 [ -r "$JAR" ] && [ -x "$BT/aapt2" ] || { echo 'Android API 36 and Build Tools 36 required.';exit 1; }
 expected="c3fb9b958c790ba59ed2584be0b1756e91d3e73b4c94642eb8b90dbf959027e9"
 [ -s "$KEYDIR/local.p12" ] && [ -s "$KEYDIR/pass" ] || { echo 'Missing original signing material. No update created.' >&2;exit 1; }
@@ -35,7 +41,7 @@ PY
 "$BT/zipalign" -c 4 "$work/signed.apk"
 "$BT/aapt" dump badging "$work/signed.apk" | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|launchable-activity):"
 "$BT/apksigner" verify --print-certs "$work/signed.apk" | grep -Fx "Signer #1 certificate SHA-256 digest: $expected" >/dev/null
-"$BT/aapt" dump badging "$work/signed.apk" | grep -F "package: name='za.co.docheng.apologiasancta.feed' versionCode='9' versionName='0.8.0'" >/dev/null
+"$BT/aapt" dump badging "$work/signed.apk" | grep -F "package: name='za.co.docheng.apologiasancta.feed' versionCode='$code' versionName='$version'" >/dev/null
 cp "$work/signed.apk" "$out"
 chmod 644 "$out"
 sha256sum "$out"

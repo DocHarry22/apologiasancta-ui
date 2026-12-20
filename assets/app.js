@@ -220,7 +220,7 @@ function preferences(){
  <div class="line"><b>Appearance</b><button class="btn faint" data-action="theme">${icon('palette')} ${styles[skin()][0]}</button></div>
  <a class="link" href="#library">${icon('library')} Browse all cases</a>
  <a class="link" href="/index.html?check=1">${icon('practice')} Check this device</a>
- <button class="link" data-action="inbox">${icon('bell',17)} App updates ${info.available?'· New APK available':'· 0.8.0'}</button>
+ <button class="link" data-action="inbox">${icon('bell',17)} App updates ${info.available||onlineInfo().target?'· New APK available':'· '+esc(onlineInfo().current||'0.8.1')}</button>
  <h3>On this phone</h3>
  ${n!==null?`<div class="storageCheck"><b>${n} / 8 lessons passed</b><small>${state.saved.length} bookmarks · ${Object.keys(state.notes).length} notes · ${Object.keys(state.scores).length} practice results</small></div>`:''}<p class="small">Lessons and solo practice work offline. This app keeps your progress on this phone. An in-place update keeps your earned titles. JSON backups transfer your preferences, notes, bookmarks and solo scores. Restore your own 0.7.1 export to transfer lesson progress and titles. Watch and live matches are excluded.</p>
  <div class="buttons"><button class="btn" data-action="export">${icon('export')} Export</button><button class="btn outline" data-action="import">${icon('import')} Restore</button></div>
@@ -232,7 +232,7 @@ function about(){
  modal('Editorial notes',`<p>Eight original Catholic study drafts for practice. These examples have no formal ecclesiastical approval. The objections are paraphrases. Check the linked texts before quoting them.</p>
  <h3>Answer the claim fairly</h3><p class="small">Heresy has a precise meaning involving obstinate denial or doubt after baptism about a truth of divine and Catholic faith. A question alone cannot establish that about a person. Distinguish historical doctrines, Christian disagreements, interfaith dialogue and historical criticism.</p>
  <p class="small">Use the punchy version for a concise challenge. Keep the person’s dignity in view.</p>${refs({refs:[source('CCC 2089',ccc+'part_three/section_two/chapter_one/article_1/i_you_shall_worship_the_lord_your_god_and_him_only_shall_you_serve.html','The Catholic definition of heresy.'),source('CCC 817–818',ccc+'part_one/section_two/chapter_three/article_9/paragraph_3_the_church_is_one,_holy,_catholic,_and_apostolic.html','The Church’s teaching about Christians raised in separated communities.'),verse('1 Peter 3:15–16','1peter/3','Give an account of hope with gentleness and reverence.')]})}
- <p class="small">Android edition 0.8.0 · Illustration generated for Apologia Sancta. Lora and DM Sans are included under the SIL Open Font License.</p>`);
+ <p class="small">Android edition ${esc(onlineInfo().current||'0.8.1')} · Illustration generated for Apologia Sancta. Lora and DM Sans are included under the SIL Open Font License.</p>`);
 }
 function exportData(){window.Sancta.saveBackup(JSON.stringify({...state,lessonCount:studyStorage.count()},null,2))}
 let restoreCandidate=null;
@@ -292,6 +292,8 @@ document.addEventListener('click',e=>{
  case 'about':about();break;
  case 'close':sheet.close();break;
  case 'inbox':inboxMenu();break;
+ case 'online-check':case 'online-download':case 'online-cancel':case 'online-install':
+  window.Sancta.updateAction(d.action);break;
  case 'inbox-folder':case 'inbox-off':case 'inbox-check':case 'inbox-notify':
   if(d.action==='inbox-check'&&$('#inboxResult'))$('#inboxResult').textContent='Checking folder…';
   window.Sancta.updateAction(d.action.slice(6));break;

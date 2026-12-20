@@ -5,23 +5,58 @@ const motionOff=()=>{
 function inboxInfo(){
  try{return JSON.parse(window.Sancta.updateStatus())}catch{return {enabled:false,available:false}}
 }
+function onlineInfo(){
+ try{return JSON.parse(window.Sancta.onlineStatus())||{}}catch{return {}}
+}
+function onlinePanel(s){
+ const state=s.phase||'idle',busy=['checking','downloading','verifying'].includes(state);
+ const waiting=['installing','permission'].includes(state);
+ const offer=state==='available'||state==='ready';
+ const pct=s.length>0?Math.min(100,Math.floor(s.received*100/s.length)):null;
+ const button=(cmd,text,style='')=>`<button class="btn wide ${style}" data-action="online-${cmd}">${text}</button>`;
+ const titles={idle:'Check for a new version',checking:'Checking GitHub…',error:'Update check failed',current:'Version checked',available:'Update available',ready:'Ready to install',downloading:'Downloading',verifying:'Verifying download',permission:'Install permission',installing:'Android installer'};
+ return `<div class="updateCard" data-state="${state}">
+ <div class="line"><b>Apologia Sancta Feed</b><small>v${esc(s.current||'0.8.1')}</small></div>
+ <h3>${titles[state]}${s.target?' · '+esc(s.target):''}</h3>
+ <p class="small" role="status">${esc(s.message||'Check the latest signed release on GitHub.')}</p>
+ ${busy?`<progress aria-label="Update progress" max="100" ${state==='downloading'&&pct!==null?'value="'+pct+'"':''}></progress>${s.received?`<small class="updateSize">${(s.received/1048576).toFixed(1)} MB ${pct===null?'':' · '+pct+'%'}</small>`:''}`:''}
+ <div class="updateActions">
+ ${busy?button('cancel','Cancel','outline'):waiting?'':(offer?(state==='ready'?button('install','Install update'):button('download','Download &amp; install')):'')+button('check','Check updates',offer?'faint':'')}
+ </div></div>
+ <p class="small">Android will ask you to confirm the update. Keep Feed installed to retain your study progress.</p>
+ ${['error','ready'].includes(state)?'<a class="link" href="https://github.com/DocHarry22/apologiasancta-ui/tree/android-local">Open release on GitHub ↗</a>':''}`
+}
 function inboxMenu(){
- const info=inboxInfo();
- modal('App updates',`<div id="inboxContent">
- <div class="line"><b>Apologia Sancta</b><span class="mode">0.8.0</span></div>
- <p class="small">Choose a dedicated folder, such as Documents/Apologia. Place future ApologiaSancta APKs there. The app checks this folder when you return and periodically in the background. It checks for a newer version with the same package and signer. Android asks you before installation.</p>
+ const info=inboxInfo(),s=onlineInfo();
+ modal('App updates',`<div id="inboxContent"><section id="onlineBox">${onlinePanel(s)}</section>
+ <details class="folderOption" ${info.available?'open':''}><summary>Local APK folder${info.available?' · Update found':''}</summary>
+ <p class="small">Optional. Check a folder on this phone for APK files with a matching signature.</p>
  ${info.enabled?`<div class="block soft" role="status">
  ${info.available?`<h3>Update available</h3><p>${esc(info.file)}</p>`:''}
  <p class="small" id="inboxResult">${esc(info.message||'Checking folder…')}</p></div>
- <div class="buttons"><button data-action="inbox-check" class="btn">Check now</button><button data-action="inbox-folder" class="btn outline">Change folder</button></div>
+ <div class="buttons"><button data-action="inbox-check" class="btn">Scan folder</button><button data-action="inbox-folder" class="btn outline">Change folder</button></div>
  ${!info.notify?'<button class="link" data-action="inbox-notify">Enable Android notifications</button>':'<p class="small">Android notifications enabled.</p>'}
- <button class="link" data-action="inbox-off">Stop checking and forget this folder</button>`:`<button class="btn wide" data-action="inbox-folder">Choose update folder</button>`}
- <p class="small">This local edition has no online release feed. Keep your current app installed when you update.</p>
- </div>`)
+ <button class="link" data-action="inbox-off">Stop checking and forget this folder</button>`:`<button class="btn wide faint" data-action="inbox-folder">Choose update folder</button>`}
+ </details></div>`)
 }
+window.onlineChanged=()=>{
+ const s=onlineInfo();
+ document.documentElement.dataset.update=(s.target||inboxInfo().available)?'yes':'no';
+ const panel=$('#onlineBox');
+ if(panel&&sheet.open){
+  const old=panel.querySelector('.updateCard');
+  if(s.phase==='downloading'&&old?.dataset.state==='downloading'&&s.received){
+   const pct=s.length?Math.min(100,Math.floor(s.received*100/s.length)):null;
+   const meter=panel.querySelector('progress'),value=panel.querySelector('.updateSize');
+   if(value){if(pct!==null)meter.value=pct;value.textContent=(s.received/1048576).toFixed(1)+' MB'+(pct===null?'':' · '+pct+'%');return}
+  }
+  panel.innerHTML=onlinePanel(s)
+ }
+};
+
 window.inboxChanged=(open=false)=>{
  const info=inboxInfo();
- document.documentElement.dataset.update=info.available?'yes':'no';
+ document.documentElement.dataset.update=(info.available||onlineInfo().target)?'yes':'no';
  if(open||sheet.open&&sheet.querySelector?.('#inboxContent'))inboxMenu();
  else if(info.available&&!sheet.open){
   try{

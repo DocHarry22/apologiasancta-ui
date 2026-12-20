@@ -23,6 +23,7 @@ if git cat-file -e "HEAD:$apk" 2>/dev/null;then echo 'Use a new version';exit 1;
 bash build.sh "$apk"
 bash check.sh "$apk" --draw | tee CHECKS.txt
 bash release.sh
+bash tests/release.sh "ApologiaSancta-$oldver.apk" |tee -a CHECKS.txt
 bash tests/installer.sh |tee -a CHECKS.txt
 git add -u -- assets res src tests licenses media AndroidManifest.xml README.md AGENTS.md CHECKS.txt install.sh build.sh publish.sh check.sh release.sh latest.txt latest.sig
 git add -- "$apk"

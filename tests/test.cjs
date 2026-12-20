@@ -154,3 +154,23 @@ assert.equal(mediaCalls.at(-1)[0],file.source);w('delete',file.id);assert.equal(
 assert.equal(run('JSON.stringify(state)'),profileBefore);
 console.log('PASS Watch template logic in 4 themes, eight films, chapter times, resume, filters, quiz and study links, save, edit, duplicate, picker and delete with a simulated bridge. Study profile unchanged.');
 
+
+{
+ const sent=[];
+ env.window.Sancta.updateAction=k=>sent.push(k);
+ env.window.Sancta.updateStatus=()=>JSON.stringify({enabled:false});
+ let status={phase:'idle',current:'0.8.1',message:'Check'};
+ env.window.Sancta.onlineStatus=()=>JSON.stringify(status);
+ for(const theme of ['tower','galaxy','arena','manuscript']){
+  run("state.look=appearance({all:'"+theme+"'});applyTheme()");
+  for(const [phase,label] of Object.entries({idle:'Check updates',checking:'Cancel',available:'Download &amp; install',downloading:'50%',verifying:'Cancel',permission:'Install permission',ready:'Install update',installing:'Android installer',current:'Version checked',error:'Check updates'})){
+   status={phase,current:'0.8.1',target:'',message:'<untrusted>',length:100,received:50};
+   click('inbox');const modal=el('#sheet').innerHTML;
+   assert(modal.includes(label),phase+' '+label);assert(!modal.includes('<untrusted>'));
+   assert(!modal.includes('no online release feed'));
+  }
+ }
+ for(const cmd of ['check','download','cancel','install'])click('online-'+cmd);
+ assert.deepEqual(sent,['online-check','online-download','online-cancel','online-install']);
+ console.log('PASS 10 online update dialog states in 4 themes. Check, download, cancel and install dispatch without a folder.');
+}

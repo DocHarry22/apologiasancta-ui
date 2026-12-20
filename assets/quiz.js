@@ -280,7 +280,7 @@ const arena=(()=>{
  document.addEventListener('click',click);
  function updates(){
   const next=meta?.rooms[meta.tier+1];
-  modal('Your progress',`${inboxInfo().available?'<button class="link" data-action="inbox">New APK available</button>':''}<h3>${esc(displayName())}</h3><p>${meta?esc(meta.rooms[meta.tier].title)+' · '+meta.completed+' of 8 lessons passed.':'Waiting for the host.'}</p>
+  modal('Your progress',`<button class="link" data-action="inbox">${icon('bell',17)} ${inboxInfo().available?'Update available':'App updates'}</button><h3>${esc(displayName())}</h3><p>${meta?esc(meta.rooms[meta.tier].title)+' · '+meta.completed+' of 8 lessons passed.':'Waiting for the host.'}</p>
   ${next?`<p>Pass ${next.need-meta.completed} more lesson${next.need-meta.completed===1?'':'s'} to earn ${esc(next.title)} and open ${esc(next.name)}.</p>`:''}
   <a href="#quiz/path" class="link">View title path and preview climb ${icon('arrow',16)}</a>
   ${ticket?'<a class="link" href="#quiz">Reopen your quiz</a>':''}
