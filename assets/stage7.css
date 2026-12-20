@@ -1,0 +1,60 @@
+/* Intro uses the saved home theme. It never blocks navigation. */
+#welcome{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none;overflow:hidden;color:var(--brand);background:radial-gradient(ellipse at 50% 44%,var(--tint),var(--paper) 65%);animation:curtain 1.06s both}
+#welcome:before{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 35%);animation:dawn .88s ease-out both}
+.introMark{display:grid;justify-items:center;gap:14px;transform:translateY(-7%)}
+.introMark strong{font:700 26px/1.24 var(--serif);color:var(--ink);letter-spacing:-.045em;animation:arrival .5s ease-out .15s both}
+.introMark small{font:700 11px/1.3 DM,sans-serif;letter-spacing:.27em;color:var(--brand);animation:arrival .37s ease-out .28s both}
+.seal{width:142px;height:142px;filter:drop-shadow(0 3px 12px color-mix(in srgb,var(--aura) 35%,transparent));animation:arrival .4s ease-out both}
+.trace{transform:rotate(-90deg);transform-origin:center;stroke-dasharray:321;animation:circleIn .68s ease-in-out both}
+.etch{animation:lightUp .68s ease-out both}
+@keyframes curtain{0%,68%{opacity:1}100%{visibility:hidden;opacity:0}}
+@keyframes lightUp{0%,20%{fill:transparent}90%,100%{fill:currentColor}}
+@keyframes circleIn{from{stroke-dashoffset:321}to{stroke-dashoffset:0}}
+@keyframes arrival{from{opacity:0;transform:translateY(7px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dawn{from{opacity:0;transform:scale(.25)}to{opacity:1;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){#welcome{display:none}}
+[data-motion=off] #welcome{display:none}
+[data-motion=off] *{animation:none!important;transition:none!important}
+.storageCheck{margin:10px 0;display:grid;gap:4px;padding:13px 15px;background:var(--tint);border:1px solid var(--rule);border-radius:var(--r)}
+.storageCheck b{color:var(--brand)}
+[data-update=yes] [data-action=alerts]{position:relative}
+[data-update=yes] [data-action=alerts]:after{content:"";position:absolute;right:1px;top:2px;width:9px;height:9px;background:var(--brand);border:2px solid var(--paper);border-radius:50%}
+#inboxContent{padding-top:10px}
+#inboxContent p{margin-block:12px}
+#inboxContent button{min-height:44px}
+#sheet{overscroll-behavior:contain;overflow:auto;max-height:min(92dvh,100% - 6px);scroll-padding-block:12px 22px}
+#sheet .line:first-child{min-height:44px}
+#sheet textarea,#sheet select,#sheet input{max-width:100%}
+html,body{overscroll-behavior-x:none}
+main{overflow-wrap:anywhere}
+:is(input,select,textarea){scroll-margin-block:68px 96px}
+[data-keyboard=open] .mobile{display:none}
+[data-keyboard=open] #toast{bottom:8px}
+[data-keyboard=open] #sheet{max-height:calc(100dvh - 5px);padding:8px 16px 12px}
+[data-keyboard=open] #sheet textarea{max-height:38dvh;min-height:80px}
+[data-keyboard=open] :is(input,select,textarea){scroll-margin-block:10px}
+[data-keyboard=open] main.wrap{padding-bottom:26px}
+[data-keyboard=open] .qform{scroll-margin-block:12px}
+@media(max-height:490px){
+ #sheet{max-height:96dvh;padding-block:10px}
+ #sheet h3{margin:10px auto 6px}
+ .mobile a{min-height:41px;padding-block:2px}
+ .mobile{padding-block:4px}
+ .top{min-height:48px}
+ .starField{height:270px}
+}
+@media(max-width:360px){
+ .tools .icon{width:38px}
+ .tools{margin-right:-3px}
+ .mobile a{min-width:0;font-size:10.5px}
+ .roomHeading .titleTag{padding-inline:8px}
+ .storageCheck{padding:10px}
+}
+@media(max-width:330px){
+ .brand{font-size:14px}
+ .brand img{width:26px;height:26px}
+ [data-page=home] .tools .icon{width:33px;height:33px}
+ [data-page=learn] .brand{font-size:15px}
+ .shortcuts>*{padding:5px}
+ .shortcuts svg:last-child{display:none}
+}

@@ -1,0 +1,156 @@
+// Local logic tests. Uses Node built-ins and a small, in-memory view stub.
+// Only the development tests need Node.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const read=file=>fs.readFileSync(path.join(__dirname,'..','assets',file),'utf8');
+const nodes={},callbacks={},data={};
+function el(id){return nodes[id]??={dataset:{},style:{},classList:{contains(){return false},remove(){}},innerHTML:'',value:'',textContent:'',focus(){},scrollIntoView(){},addEventListener(n,f){callbacks[id+n]=f},getBoundingClientRect(){return {top:30}},showModal(){this.open=true},close(){this.open=false}}}
+const env={console,setTimeout(){},clearTimeout(){},scrollTo(){},scrollY:0,innerHeight:810,navigator:{},location:{hash:'',hostname:'127.0.0.1'},document:{...el('doc'),documentElement:el('html'),querySelector:el,querySelectorAll:()=>[]},window:el('win'),localStorage:{setItem(k,v){data[k]=v},getItem(k){return data[k]||null}}};
+const vmctx=vm.createContext(env);
+const run=(s)=>vm.runInContext(s,vmctx);
+run('const arena={pause(){},mount(){}}');
+for(const file of ['cases.js','appearance.js','destinations.js','research.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','app.js'])run(read(file));
+function go(hash){env.location.hash='#'+hash;callbacks.winhashchange()}
+function click(action,extra={}){const button={dataset:{action,...extra}};callbacks.docclick({target:{closest:s=>s==='[data-action]'?button:null}})}
+const ids=run('cases.map(c=>c.id)');
+assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);
+assert.match(el('main').innerHTML,/Loading your progress/);
+console.log('PASS Home and eight distinct topics');
+const trials={'Peter is the rock':'peter','John 17:3':'john','Can Catholics earn salvation?':'grace','1 Timothy 2:5':'saints','Arianism':'firstborn','Quran 4:157':'cross','Jeremiah 10:5':'christmas','Nicaea 325':'nicaea'};
+for(const [q,id] of Object.entries(trials)){
+ run('query='+JSON.stringify(q));
+ const first=run('resultList()').match(/href="#case\/(\w+)/)?.[1];
+ assert.equal(first,id,q)
+}
+assert.match(run('query="zzzbxx"; resultList()'),/No case/);
+console.log('PASS Eight search examples and an unmatched query');
+let refs=0;
+for(const id of ids){
+ go('case/'+id);const c=run('byId('+JSON.stringify(id)+')');
+ assert(el('main').innerHTML.includes(run('esc(byId(route()[1]).title)')));
+ for(const tone of ['sharp','long','brief']){
+  click('tone',{tone});assert(el('#body').innerHTML.includes(c[tone].slice(0,18)))
+ }
+ click('tab',{tab:'evidence'});
+ assert.equal((el('main').innerHTML.match(/class="ref"/g)||[]).length,c.refs.length);
+ for(const ref of c.refs){assert.equal(new URL(ref.href).protocol,'https:');assert(ref.note.length>15);refs++}
+ click('tab',{tab:'map'});assert.equal(el('main').innerHTML.split('<details').length-1,5);
+ assert.equal(c.quiz.length,2);
+ for(const q of c.quiz){assert.equal(q.length,5);assert.equal(new Set(q.slice(1,4)).size,3)}
+ go('drill/'+id);click('reveal');assert.match(el('main').innerHTML,/Compare your answer/);
+ click('begin');for(const n of [0,1]){click('pick',{n});click('pick',{n:0});click('next')}
+ assert.match(el('main').innerHTML,/1\/2/);
+ click('retry');click('begin');
+ for(let i=0;i<2;i++){
+  assert.equal((el('main').innerHTML.match(/class="opt /g)||[]).length,3);
+  click('pick',{n:0});click('next');
+ }
+ assert.match(el('main').innerHTML,/Case passed/);
+}
+console.log('PASS 24 replies, '+refs+' reference entries, 8 maps, 16 scored questions with wrong answers, retries and repeat-click checks');
+go('practice');assert.equal(run('passed()'),8);
+go('case/peter');click('save',{id:'peter'});click('note');el('#mynote').value='Try <a> & "test"';click('write');click('theme');click('global',{look:'galaxy'});
+const loaded=run('validate(JSON.parse(localStorage.getItem(key)))');assert.equal(loaded.look.all,'galaxy');assert.equal(loaded.notes.peter,'Try <a> & "test"');assert.equal(loaded.saved[0],'peter');assert.equal(loaded.scores.peter,2);
+assert(el('main').innerHTML.includes('Try &lt;a&gt; &amp; &quot;test&quot;'));
+assert.throws(()=>run('validate({format:2})'));go('saved');assert(el('main').innerHTML.includes('Personal note available'));
+console.log('PASS Bookmarks, notes, escaping, theme, results and JSON round trip');
+
+for(const k of ['tower','galaxy','arena','manuscript']){
+ click('global',{look:k});
+ for(const page of ['home','learn','watch','research','quiz','saved']){
+  assert.equal(run('skin(owner(["'+page+'"]))'),k);
+ }
+ run("changeTheme('saved','arena')");
+ assert.equal(run("skin(owner(['case','peter','saved']))"),'arena');
+ assert.equal(run("skin(owner(['case','john','learn']))"),k);
+ assert.equal(run("skin(owner(['practice']))"),k);
+}
+click('resetMix');
+assert.equal(run("JSON.stringify(Object.keys(navNames).map(k=>skin(k)))"),'["tower","manuscript","galaxy","galaxy","arena","tower"]');
+assert.equal(run("validate({format:1,saved:[],notes:{},scores:{},theme:'dark'}).look.all"),'');
+assert.equal(run("validSkin('__proto__')"),'');
+console.log('PASS Theme inheritance, tab exceptions, reset, and pre-upgrade backup');
+
+go('research');
+function mapClick(map,extra={}){el('.observatory').onclick({target:{closest:()=>({dataset:{map,...extra}})}})}
+assert(el('#mapPanel').innerHTML.includes('John 20:27'));
+const scene=el('.connections').innerHTML;
+mapClick('2');assert.notEqual(el('.connections').innerHTML,scene);
+mapClick('3');assert.equal(el('.connections').innerHTML,scene);
+mapClick('in');assert.notEqual(el('.connections').innerHTML,scene);
+mapClick('reset');assert.equal(el('.connections').innerHTML,scene);
+const field=el('#space');
+field.setPointerCapture=()=>{};
+const event=(id,x,y)=>({pointerId:id,clientX:x,clientY:y,target:{closest:()=>null}});
+field.onpointerdown(event(1,55,30));field.onpointerdown(event(2,100,60));
+field.onpointermove(event(1,40,50));field.onpointercancel(event(2,100,60));
+const pinch=el('.connections').innerHTML;
+field.onpointermove(event(1,72,50));assert.notEqual(el('.connections').innerHTML,pinch);
+field.onpointerup(event(1,72,50));
+for(const id of ids){
+ mapClick('topic',{id});assert.equal(run("researchMap.nodes().length"),5);
+ const topic=run("byId('"+id+"')");
+ el('#mapFind').value=topic.tag;el('#mapFind').oninput();
+ assert(el('#mapHits').innerHTML.includes('data-id="'+id+'"'));
+ for(let index=0;index<5;index++){
+  mapClick('node',{index});mapClick('evidence');
+  assert(el('#mapPanel').innerHTML.includes('https://'));
+  mapClick('related');assert(el('#mapPanel').innerHTML.includes('data-map="topic"'));
+  mapClick('answer');assert(el('#mapPanel').innerHTML.includes('Open full case'));
+ }
+}
+console.log('PASS Research search, 40 topic nodes, source links, related claims, 2D / 3D, pinch, cancellation and reset');
+for(let n=0;n<=8;n++){
+ const content=run('lessonPage({completed:'+n+',track:cases.map(c=>c.id)})');
+ assert(content.includes(n===8?'All eight lessons passed':'Take lesson check'));
+ if(n>0){
+  go('learn/peter');
+  const done=run('lessonPage({completed:'+n+',track:cases.map(c=>c.id)})');
+  assert(done.includes('Passed · Return to Learn')&&!done.includes('Take lesson check'));
+  go('learn');
+ }
+}
+console.log('PASS Eight lessons, past lesson review and completion screen');
+
+
+const mediaCalls=[],forget=[],w=(op,clip='',opt={})=>click('watch',{op,clip,...opt});
+env.window.Sancta={
+ mediaPosition:()=>0,playMedia:(...args)=>mediaCalls.push(args),
+ pickMedia(){env.window.mediaPicked({source:'device:5de7fe1d-4cd0-4bac-8337-dbee093a217a',audio:true,name:'Test.mp3'})},
+ linkMedia:t=>t.startsWith('device:'),forgetMedia:(...args)=>forget.push(args),
+ describeMedia:u=>u.startsWith('https://video.example/')?JSON.stringify({source:u,provider:'video.example',audio:false}):''
+};
+const profileBefore=run('JSON.stringify(state)');
+const feed=run("clipFeed.markup(watchShelf.items(),'')");
+assert.equal((feed.match(/<video /g)||[]).length,8);
+for(const t of ids){assert(feed.includes('href="#quiz/clip/'+t+'"'));assert(feed.includes('href="#drill/'+t+'"'))}
+console.log('PASS Eight feed clips with corresponding solo and multiplayer routes');
+
+go('watch');
+const html=()=>el('main').innerHTML;
+for(const skin of ['manuscript','galaxy','arena','tower']){
+ run("state.look=appearance({overrides:{watch:'"+skin+"'}});render()");
+ assert.equal(run("skin(owner(['case','peter','watch']))"),skin);
+ assert(html().includes('Did Peter lose the keys?'));assert(html().includes('#case/peter/watch'));assert(html().includes('#drill/peter'));
+ assert.equal((html().match(/class="wChapter"/g)||[]).length,5);
+}
+run('state.look='+JSON.stringify(JSON.parse(profileBefore).look));
+w('play','peter');w('chapter','peter',{start:'14000'});
+assert.deepEqual(mediaCalls.map(c=>[c[0],c[3]]),[['film:peter',-1],['film:peter',14000]]);
+env.window.Sancta.mediaPosition=()=>14000;env.window.watchReturned();assert(html().includes('Resume 0:14'));
+w('restart','peter');assert.equal(mediaCalls.at(-1)[3],0);
+w('star','peter');go('saved');assert(html().includes('Watch later'));go('watch');w('filter','Saved');
+assert(!html().includes('Can good works buy heaven?'));
+w('filter','All');w('select','grace');assert(html().includes('href="#drill/grace"'));w('filter','Podcasts');assert(html().includes('Add your first podcast'));
+w('new');el('#wUrl').value='javascript:alert(1)';w('commit');assert(el('#wError').textContent.includes('HTTPS'));
+el('#wKind').value='Clip';el('#wTopic').value='john';el('#wTitle').value='A <b>clip</b>';el('#wUrl').value='https://video.example/sample.mp4';
+w('commit');assert(html().includes('A &lt;b&gt;clip&lt;/b&gt;'));assert(html().includes('#case/john/watch'));
+const list=()=>JSON.parse(data['apologia.watch.v1']),id=list().items[0].id;
+w('new');w('commit');assert(el('#wError').textContent.includes('Already'));click('close');
+w('edit',id);el('#wTitle').value='Updated';w('commit',id);assert.equal(list().items[0].title,'Updated');
+w('remove',id);click('close');assert.equal(list().items.length,1);w('remove',id);w('delete',id);assert(!list().items.length);
+w('new');el('#wTitle').value='';w('pick');w('commit');
+const file=list().items[0];assert.equal(file.kind,'Podcast');assert.equal(file.title,'Test');w('play',file.id);
+assert.equal(mediaCalls.at(-1)[0],file.source);w('delete',file.id);assert.equal(forget.at(-1)[0],file.source);
+assert.equal(run('JSON.stringify(state)'),profileBefore);
+console.log('PASS Watch template logic in 4 themes, eight films, chapter times, resume, filters, quiz and study links, save, edit, duplicate, picker and delete with a simulated bridge. Study profile unchanged.');
+

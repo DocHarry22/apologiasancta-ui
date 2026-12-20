@@ -1,0 +1,61 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Apologia Sancta Feed
+Signer #1 certificate SHA-256 digest: c3fb9b958c790ba59ed2584be0b1756e91d3e73b4c94642eb8b90dbf959027e9
+Signer #1 certificate SHA-1 digest: d3d7068dd0c21598505059f61dd708a8409f0ae7
+Signer #1 certificate MD5 digest: eef35907d407391938ecf2dd51a67ae6
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: e9b549d9117ba290ccb0477a4e40e2faf259620564544a6682094de679b96ae5
+Signer #1 public key SHA-1 digest: ae0c74d6b8a9bf60af646b27ac41cc166f16f85c
+Signer #1 public key MD5 digest: f5fd81bba88611457084f455ddab82b6
+package: name='za.co.docheng.apologiasancta.feed' versionCode='9' versionName='0.8.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+launchable-activity: name='za.co.docheng.apologiasancta.local.MainActivity'  label='' icon=''
+PASS DEX bridge and all 32 embedded assets match the source
+APK SHA-256 de10a1c0ef6a2cbfd8652d579e7be7550ae901f92b15ca2b080750a5691e410a
+PASS All eight mixed-level clip games, four unique questions each, correct case reviews and no lesson advancement
+PASS All eight lessons, wrong answers, attempt reuse, sequence, gates and ledger reload
+PASS 7 concurrent matches, 14 clients, 44 rounds, title access, host controls, locked answers, review, rematches and timeout
+PASS Private IPv4 address validation
+PASS v0.5 ledger simulation at all 9 checkpoints, next lesson, title thresholds, rollback refusal, write failure and recovery
+PASS Update filter accepts a matched newer APK, rejects wrong package, different or absent signer, same or lower version, partial and oversized files
+PASS Media routing, share link normalization, external fallback, direct streams and 17 unsupported inputs
+PASS Home and eight distinct topics
+PASS Eight search examples and an unmatched query
+PASS 24 replies, 41 reference entries, 8 maps, 16 scored questions with wrong answers, retries and repeat-click checks
+PASS Bookmarks, notes, escaping, theme, results and JSON round trip
+PASS Theme inheritance, tab exceptions, reset, and pre-upgrade backup
+PASS Research search, 40 topic nodes, source links, related claims, 2D / 3D, pinch, cancellation and reset
+PASS Eight lessons, past lesson review and completion screen
+PASS Eight feed clips with corresponding solo and multiplayer routes
+PASS Watch template logic in 4 themes, eight films, chapter times, resume, filters, quiz and study links, save, edit, duplicate, picker and delete with a simulated bridge. Study profile unchanged.
+PASS Simulated clip focus, mute, pause on exit, automatic advance, previous, next and reduced motion.
+PASS All six live view templates under each of four themes and default reset
+PASS Feed competition route opened the selected four-question case via the real game engine
+PASS Manage and resume, eight live questions, results, review, rematch, closure and last match
+PASS Theme changes during assessment and live play, navigation away and return to locked answer
+PASS JS room selection, title promotion, host, guest, scoring, reveal, group filter using Android engine with loopback sockets
+PASS Eight animated climbs, preview, gate timing, camera direction and earned titles
+PASS 48 painted Canvas frames with changing image content
+PASS Player declared private. No JavaScript bridge registered by WatchActivity.
+PASS res/raw/peter.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. e628c6c5df25c6ea55e680bd2ab3cf04594ed9bca38db4827abddb3c5560723d
+PASS res/raw/grace.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. d5abcb54fa2cb6d09d581227b270d94d7d0f453b44328fa60a7bcc3000ee29a7
+PASS res/raw/john.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. f8fce45c6ba836724215e096f178b4e7124e59c458f402fc2aeb3abeb710e277
+PASS res/raw/saints.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. 8f14c7cc619e3300d22308d49b7376a02a272035e0b00be167eb37014d41fb8a
+PASS res/raw/firstborn.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. 7cfd223832a7779bf0514fae9f18534cf1579dddfdfee8153e3406fd80b8d408
+PASS res/raw/cross.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. 42ee1bcc6e05c03c1070431944913ca45956cff716189b3ed56bfd06b9119605
+PASS res/raw/christmas.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. ab51da90c8c7715ab3ec93697593dc8dc0b92b54167786d0407f1fa6e2ecd988
+PASS res/raw/nicaea.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. d36092b93606bd6850322b6bfefb21860d3676dd6e92bb69ff35feafa7a94ce2
+Tests run on a development machine. Android installation, hardware and physical Wi-Fi were not tested.
+PASS Installer bootstrap, saved command, share and download modes, rejection of altered manifest, signature, APK and older version. Network and Android intents simulated.

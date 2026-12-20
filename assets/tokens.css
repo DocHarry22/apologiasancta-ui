@@ -1,0 +1,17 @@
+/* Apologia Sancta. Base values are always complete, tab routing selects one skin. */
+:root[data-theme=tower]{
+ color-scheme:dark;--paper:#062622;--card:#0c3631;--ink:#fff8e5;--soft:#c3d9cf;--brand:#ffda86;--gold:#ffcf6c;--tint:#16493e;--sand:#4b4023;--rule:#41675b;--error:#ffb4a2;--warn:#48241d;
+ --cta:#f8ca66;--oncta:#241704;--nav:#052c27;--glass:rgba(4,41,36,.93);--serif:Lora,Georgia,serif;--body:DM,Arial,sans-serif;--r:16px;--art:normal;--aura:#cea04f;--stripe:#f5c865;--canvas:#072822;
+}
+:root[data-theme=manuscript]{
+ color-scheme:light;--paper:#fcf6eb;--card:#fffaf2;--ink:#392219;--soft:#6b5141;--brand:#850e21;--gold:#8d551b;--tint:#f6e4da;--sand:#f3e5cc;--rule:#d8bc9f;--error:#9b2823;--warn:#ffede6;
+ --cta:#880e20;--oncta:#fff7ea;--nav:#fdf7ed;--glass:rgba(255,249,237,.96);--serif:Lora,Georgia,serif;--body:Lora,Georgia,serif;--r:6px;--art:sepia(.4);--aura:#b35d3c;--stripe:#831425;--canvas:#fcf6eb;
+}
+:root[data-theme=galaxy]{
+ color-scheme:dark;--paper:#080f27;--card:#101c42;--ink:#f4f6ff;--soft:#c4c9ed;--brand:#69efff;--gold:#d2afff;--tint:#192c57;--sand:#2b2250;--rule:#424d83;--error:#ffbebd;--warn:#511d33;
+ --cta:#72ecff;--oncta:#071135;--nav:#080e26;--glass:rgba(16,25,62,.95);--serif:DM,Arial,sans-serif;--body:DM,Arial,sans-serif;--r:20px;--art:hue-rotate(65deg);--aura:#9564ff;--stripe:#78e7ff;--canvas:#080e25;
+}
+:root[data-theme=arena]{
+ color-scheme:light;--paper:#f8faff;--card:#fff;--ink:#091332;--soft:#4b5b78;--brand:#073de2;--gold:#214bc7;--tint:#e5efff;--sand:#e8f3ca;--rule:#d1def1;--error:#a12436;--warn:#ffe8eb;
+ --cta:#0b46ef;--oncta:white;--nav:#fff;--glass:rgba(255,255,255,.96);--serif:DM,Arial,sans-serif;--body:DM,Arial,sans-serif;--r:14px;--art:saturate(.9);--aura:#2962fa;--stripe:#b6fb16;--canvas:#f8faff;
+}

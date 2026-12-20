@@ -1,0 +1,85 @@
+/* Watch shares the study palette. Artwork is always behind a dark contrast layer. */
+@media(max-width:850px){
+ .mobile a{min-width:0;padding-inline:1px;font-size:clamp(9.5px,2.72vw,11px);white-space:nowrap}
+ .mobile a[href="#research"]{flex-grow:1.25}
+}
+@media(min-width:851px) and (max-width:1080px){
+ .desktop a{padding-inline:6px;gap:4px;font-size:12px}
+ .brand{font-size:16px}
+ .top{gap:5px}
+}
+@media(min-width:851px) and (max-width:945px){.desktop a svg{display:none}}
+.watchShelf{--w-pad:clamp(14px,4vw,22px);max-width:700px}
+.wHeading{gap:8px;justify-content:space-between;margin:4px 0 14px}
+.wHeading h1{margin:0;font-size:25px;line-height:1.25}
+.wHeading p.small{margin:3px 0 0;font:12px/1.4 DM,sans-serif}
+.wHeading .wAdd,.wAdd{padding:10px 13px;font:700 13px DM,sans-serif;gap:5px;flex:none;min-height:44px;border-radius:var(--r)}
+.wFilters,.wControls,.wPair,.wTop,.wTop span,.wPick,.wRow,.wChapter,.wChapter>span:first-child,.wText summary,.wPair a{display:flex;align-items:center}
+.wFilters{gap:3px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.wFilters button{font:700 13px DM,sans-serif;color:var(--soft);min-width:44px;padding:0 12px;min-height:44px;border-bottom:3px solid transparent}
+.wFilters button[aria-pressed=true]{color:var(--brand);border-color:var(--brand)}
+.wFeature{overflow:hidden;border-radius:var(--r);background:var(--card);border:1px solid var(--rule);box-shadow:0 8px 32px #02081818}
+.wCover,.wTile{background-color:#0b2631;background-position:center;background-size:cover;isolation:isolate;position:relative}
+.wpeter{background-image:url(peter.webp);background-position:50% 22%}
+.wgrace{background-image:url(tower.webp);background-position:50% 23%}
+.wlink{background-image:linear-gradient(140deg,#12091a99,#01202b44),url(arena-art.webp);background-position:50% 35%}
+.waudio{background-image:repeating-radial-gradient(circle at 76% 33%,#c6e7ff30 0 1px,transparent 2px 11px),linear-gradient(135deg,#070d28,#86495f 47%,#204582)}
+.wCover{min-height:clamp(265px,72vw,348px);color:#fffdf7;display:flex;flex-direction:column;justify-content:space-between;gap:72px}
+.wCover:before,.wTile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03091355,transparent 25%,#03071430 36%,#010918ce 74%,#020817fa);z-index:-1}
+.wTop{padding:10px 12px 0 var(--w-pad);justify-content:space-between}
+.wTop span{gap:6px;font:700 11px DM,sans-serif;padding:6px 10px;background:#030d24c9;border:1px solid #ffffff38;border-radius:10px;letter-spacing:.025em}
+.wTop .wStar{background:#040f22c9;color:white;border:1px solid #ffffff35}
+.wStar[aria-pressed=true] svg{fill:currentColor}
+.wStar[aria-pressed=true]{color:var(--brand)}
+.wTop .wStar[aria-pressed=true]{color:#ffdc86}
+.wCaption{padding:0 var(--w-pad) 19px}
+.wCaption small{color:#ffdd98;font:700 11px/1.4 DM,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.wCaption h2{margin:7px 0 16px;line-height:1.16;font-family:var(--serif);font-size:clamp(22px,5.9vw,30px);color:inherit;max-width:19em;text-wrap:balance}
+.wControls{gap:14px;font:12px DM,sans-serif;color:#e1e3f2;flex-wrap:wrap}
+.wControls .btn,.wEmpty .btn{border-radius:var(--r);font-size:14px;padding:10px 17px;min-height:44px;gap:7px}
+.wControls svg,.wTile svg{fill:currentColor}
+.wRestart{min-height:44px}
+.wUnder{padding:0 var(--w-pad)}
+.wUnder>p{margin:14px 0;font-size:13px}
+.wNote{white-space:pre-wrap}
+.wStudy{padding:16px 0 12px}
+.wStudy small{font:700 11px/1.3 DM,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--brand)}
+.wStudy p{font:700 16px/1.38 var(--serif);margin:6px 0 13px;color:var(--ink)}
+.wPair{gap:9px}
+.wPair a{background:var(--tint);font-size:13px;font-weight:700;border-radius:calc(var(--r) * .7);justify-content:center;gap:7px;min-height:44px;flex:1;text-decoration:none}
+.wText,.wEdit{border-top:1px solid var(--rule)}
+.wText summary{font-size:13px;font-weight:700;min-height:48px;gap:6px;list-style:none}
+.wText summary::-webkit-details-marker{display:none}
+.wText small,.wPick small,.wChapter small{font:400 12px/1.4 DM,sans-serif;color:var(--soft);display:block}
+.wText summary small{margin-left:auto}
+.wText summary:after{content:"";height:7px;width:7px;border:solid var(--brand);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 3px 10px}
+.wText[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
+.wText .reference-list{margin-bottom:14px}
+.wChapter{font:400 14px/1.5 var(--body);gap:12px;align-items:flex-start;min-height:44px;text-align:left;padding:12px 0;border-top:1px solid var(--rule)}
+.wChapter>span:first-child{color:var(--brand);gap:4px;font:700 13px/1.6 DM,sans-serif}
+.wChapter b,.wPick b{display:block}
+.wChapter small,.wPick small{margin-top:4px}
+.wEdit{justify-content:space-between}
+.wEdit button:last-child,#wError{color:var(--error)}
+.wRows{margin-bottom:20px}
+.wRow{gap:5px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.wPick{flex:1;text-align:left;min-width:0;gap:13px;font-size:14px}
+.wTile{width:76px;flex:none;min-height:72px;border-radius:calc(var(--r)*.75);display:grid;place-items:center;overflow:hidden;color:white}
+.wTile:before{background:#060c2460}
+.wEmpty{text-align:center}
+.wEmpty .btn{margin:16px auto 0}
+.wPrivacy{margin:22px 0;font-size:12px}
+.wFrom{font-size:13px;gap:6px;text-align:left;margin-bottom:8px}
+.wFrom svg{flex-shrink:0}
+.wForm label{display:block;font-weight:700;font-size:13px;margin-top:14px}
+.wForm :is(input,select,textarea){display:block;width:100%;min-width:0;min-height:47px;background:var(--paper);color:var(--ink);margin-top:5px;border:1px solid var(--rule);border-radius:10px;padding:10px;font:400 15px var(--body)}
+.wForm .small{font-size:12px}
+.wForm .btn{font-size:14px}
+#wFile{display:block;color:var(--brand)}
+#wError{font-size:14px}
+@media(max-width:355px){.wFilters button{padding-inline:8px}.wHeading .wAdd{padding-inline:10px}.wPair a{font-size:12px}.wControls{gap:9px}.wCaption{padding-bottom:14px}}
+[data-theme=manuscript] .wFeature{outline:1px solid var(--rule);outline-offset:3px}
+[data-theme=galaxy] .wFeature{box-shadow:0 10px 42px #431ca12a}
+[data-theme=arena] .wControls .btn{background:var(--stripe);color:var(--ink)}
+[data-theme=galaxy] .wCaption small{color:var(--brand)}
+@media(prefers-reduced-motion:no-preference){.wControls .btn svg{transition:transform .2s}.wControls .btn:hover svg{transform:scale(1.1)}}
