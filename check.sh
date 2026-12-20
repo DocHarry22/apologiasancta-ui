@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 BT="${BT:-$SDK_ROOT/build-tools/36.0.0}"
-APK="${1:-ApologiaSancta-0.10.0.apk}"
+APK="${1:-ApologiaSancta-0.11.0.apk}"
 mkdir -p .build/test
 "$BT/apksigner" verify --verbose --print-certs "$APK"
 "$BT/zipalign" -c 4 "$APK"
@@ -25,13 +25,15 @@ with zipfile.ZipFile(apk) as z:
     print('PASS DEX bridge and all',len(files),'embedded assets match the source')
     print('APK SHA-256',hashlib.sha256(apk.read_bytes()).hexdigest())
 PY
-java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -d .build/test src/za/co/docheng/apologiasancta/local/{Bank,Game,Lan,Progress,VersionRule,MediaLink}.java tests/Checks.java tests/UpgradeChecks.java tests/MediaChecks.java
+node tests/duel_bank.cjs >.build/Duel.java
+java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -d .build/test src/za/co/docheng/apologiasancta/local/{Bank,Game,Lan,Progress,VersionRule,MediaLink}.java .build/Duel.java tests/CompetitionChecks.java tests/Checks.java tests/UpgradeChecks.java tests/MediaChecks.java
 java -cp .build/test za.co.docheng.apologiasancta.local.Checks
+java -cp .build/test za.co.docheng.apologiasancta.local.CompetitionChecks
 for script in assets/*.js;do node --check "$script";done
 java -cp .build/test za.co.docheng.apologiasancta.local.UpgradeChecks
 java -cp .build/test za.co.docheng.apologiasancta.local.MediaChecks
 node tests/test.cjs
-if [[ ${JOURNEY_UI:-0} == 1 ]];then node tests/journey_ui.cjs;fi
+if [[ ${JOURNEY_UI:-0} == 1 ]];then node tests/journey_ui.cjs;node tests/competition_ui.cjs;fi
 node tests/feed.cjs
 node tests/test_views.cjs
 node tests/test_motion.cjs ${2:-}

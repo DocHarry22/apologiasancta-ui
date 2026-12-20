@@ -1,6 +1,29 @@
 # Apologia Sancta Feed · Android
 
-[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.10.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.11.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+
+## Stage 11 · Private competition
+
+Choose **Quiz → Host a room → Match format**. Everyone uses the same trusted private Wi-Fi. Other players choose **Join quiz** and enter the host address and code. The host keeps Feed open. Use Feed 0.11.0 or later on both sides for new formats. Classic and clip quizzes keep their existing flow.
+
+| Original roadmap item | Available in this build | Boundary |
+| --- | --- | --- |
+| Private rooms, cross-level competition and matchmaking | Title pairs sort 2–20 players by lesson title, preserving join order for ties. Adjacent players face each other, with a separate overall room board. Odd groups wait for another player. | This matches within one invitation room. Title is a local progress claim. There is no verified skill rating. |
+| Timed challenges and daily tournaments | Daily cup draws one repeatable set per room tier and host UTC date at lobby creation or rematch. Each correct pick earns 100 points. The first valid submission locks. Ties share rank. | A private replayable cup has no public prize or one-entry guarantee. The 30-second deadline uses elapsed time. |
+| One-on-one debate | Two people select replies to the same eight prompts in one of eight cases. Each correct decision earns 100. Reviews show the source and reasoning. | The [build step](tests/duel_bank.cjs) uses the existing simulator’s common model-answer path for fairness. Solo branching, scoring, clarity, charity and recall stay independent. No live text or voice chat. |
+| Victory, seasons and achievements | Winners get a trophy animation subject to motion preferences. My season shows wins, best score and local badges for first win, five wins and a perfect round. | Up to 100 completed competition results per device in the current UTC month. Stored separately from study backups. No course credit or currency. |
+| Ranked queue, public rooms, global standings and official tournaments | Deferred. No shared service, accounts, public room or remote participant was used. | Requires trusted identities, authoritative results, reviewed and published question revisions, audit records and moderation. The bundled cases remain practice drafts. |
+
+The [room engine](src/za/co/docheng/apologiasancta/local/Game.java) owns the deck, deadline, points and seat assignments. A competition allows one seat per guest address. A host may remove a lobby player and block that address for this room. Join attempts and commands have separate limits. An interrupted join can retry with the same nickname and invitation while the app retains the pending request. After joining, the session ticket supports temporary interruptions on the original address. Ending the host process ends the room. Keep addresses and codes private. Traffic remains unencrypted and a modified peer can misreport progress. These controls are for trusted practice.
+
+### Release checks
+
+Stage 10 base [fbc8770](https://github.com/DocHarry22/apologiasancta-ui/commit/fbc877090194632970fce140c606258c33a499e0). The previous [release inventory](https://github.com/DocHarry22/apologiasancta-ui/blob/fbc877090194632970fce140c606258c33a499e0/STAGE10.sha256) applies at that revision only.
+
+[Source inventory](SOURCE.sha256) · [Current hashes](STAGE11.sha256) · [Host checks](CHECKS.txt) · [Simulated upgrades](MIGRATION.txt) · [Native evidence and pending checks](EMULATOR11.txt)
+
+Verify with `sha256sum -c SOURCE.sha256 && sha256sum -c STAGE11.sha256`. The source inventory covers the manifest, Java, assets, resources, licences, media sources, scripts and tests. The signing material stays outside this tree. The Android recovery pass stopped during the system control. No Stage 11 native installation or physical Wi-Fi pass is claimed.
+
 
 ## Stage 10 · Debate Simulator
 
@@ -23,11 +46,6 @@ The original exchange still earns up to 3 points. Select **Complete assessment**
 
 The device saves answer indices after each choice. The original best out of 3 stays separate. The first, strongest and eight most recent completed assessments are retained per case, with duplicates counted once. Reopen a case to reconstruct the exchange, inspect missed evidence and retry. A separate one-question recall exercise opens 24 hours after the first saved assessment, using the device clock. A JSON export includes these records and recall. Merging preserves an unfinished local exchange if both copies have work in progress.
 
-### Release evidence
-
-The previous Android source was [a2a6f6d](https://github.com/DocHarry22/apologiasancta-ui/commit/a2a6f6da9fe222060657b03f54808ab0a5ac252a). [Source file hashes](SOURCE.sha256) include all packaged assets, Java, manifest, resources, media source, licences, tests and scripts. [Release hashes](STAGE10.sha256) cover that inventory, build checks, migrations, emulator report, installer, release metadata and the APK. Run `sha256sum -c SOURCE.sha256 && sha256sum -c STAGE10.sha256` from this revision. [Emulator evidence and limits](EMULATOR.txt) are separate from [simulated migrations](MIGRATION.txt).
-
-
 ### Interactive Home and debate practice
 
 - Tap a tower gate to see the lesson, its requirements and any title or room it awards. Continue opens your actual next lesson. Revisit any passed gate without changing your record. Use the arrows or swipe up to explore higher levels, down to return. On short screens use the arrows so the page can scroll. Tap the numbers for the full list or **My level** to re-centre.
@@ -37,7 +55,7 @@ The previous Android source was [a2a6f6d](https://github.com/DocHarry22/apologia
 
 ## Updating directly from Feed
 
-Feed 0.8.1 and 0.9.0 users can follow the steps below. For 0.8.0, install 0.10.0 from the link above or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
+Feed 0.8.1, 0.9.0 and 0.10.0 users can follow the steps below. For 0.8.0, install 0.11.0 from the link above or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
 
 1. Tap the Home bell or palette, then **App updates → Check updates**. No folder selection or Termux setup is required.
 2. When a newer signed version is available, save unfinished work and tap **Download & install**. Watch the progress bar or cancel. Checking contacts only the android-local GitHub release branch.
@@ -78,17 +96,17 @@ Use this standalone **android-local** branch only for Feed. It does not share an
 Build locally using JDK 21, Android SDK platform and Build Tools 36, Python 3, Node.js 20+, FFmpeg, OpenSSL and `@napi-rs/canvas` for the optional Canvas tests. Export `ANDROID_SDK_ROOT` and set `APOLOGIA_KEY_DIR` to the private directory containing local.p12 and pass outside the repository. Run from the checkout root.
 
 ```bash
-bash build.sh ApologiaSancta-0.10.0.apk
-JOURNEY_UI=1 bash check.sh ApologiaSancta-0.10.0.apk --draw
+bash build.sh ApologiaSancta-0.11.0.apk
+JOURNEY_UI=1 bash check.sh ApologiaSancta-0.11.0.apk --draw
 bash release.sh
-bash tests/release.sh ApologiaSancta-0.9.0.apk
+bash tests/release.sh ApologiaSancta-0.10.0.apk
 bash tests/installer.sh
 node tests/watch_ui.cjs
-node tests/migration.cjs ApologiaSancta-0.9.0.apk ApologiaSancta-0.10.0.apk
+node tests/migration.cjs ApologiaSancta-0.10.0.apk ApologiaSancta-0.11.0.apk
 ```
 
 The most recent release is identified by `latest.txt` and its detached signature. The current installer resolves that record each time. For subsequent releases increment both manifest version fields and update the README direct download and build example. Run `bash publish.sh` to build, verify, commit and push from an authenticated local checkout. It requires a matching remote branch tip and refuses a different signing key. Review any new untracked source before publishing. No background service, paid hosting or GitHub Actions is needed. New changes appear after a maintainer publishes a release.
 
-`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.10.0.apk`.
+`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.11.0.apk`.
 
 **Test limits** — Development tests cover the APK signature, packaged videos, rendering logic, storage migration and local game engine. The separate browser layout test requires Chromium and Playwright. Update downloads used simulated transport with the real signed APK. Physical installation, Android permission dialogs, actual Android gestures and playback, live embeds, real Termux prompts and two-phone Wi-Fi were not verified.

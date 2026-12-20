@@ -24,8 +24,9 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/classes" "$work/dex"
 "$BT/aapt2" compile --dir res -o "$work/res.zip"
 "$BT/aapt2" link -0 mp4 -o "$work/base.apk" -I "$JAR" --manifest AndroidManifest.xml -A assets "$work/res.zip"
+node tests/duel_bank.cjs >"$work/Duel.java"
 java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -source 8 -target 8 -Xlint:-options \
-  -bootclasspath "$BT/core-lambda-stubs.jar:$JAR" -d "$work/classes" $(find src -name '*.java' -type f)
+  -bootclasspath "$BT/core-lambda-stubs.jar:$JAR" -d "$work/classes" "$work/Duel.java" $(find src -name '*.java' -type f)
 "$BT/d8" --release --min-api 26 --lib "$JAR" --output "$work/dex" $(find "$work/classes" -type f -name '*.class')
 python3 - "$work" <<'PY'
 from pathlib import Path

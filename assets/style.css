@@ -321,3 +321,16 @@ body:has(dialog[open]){overflow:hidden}
  .tw-controls button{padding:0 10px}
  .mobile a{font-size:11px}
 }
+
+/* Private competitions use the active Quiz palette. */
+.qform label[hidden]{display:none}
+.qform select{min-width:0;max-width:100%}
+.qrow div,.qfinal h3,.qtitle .row{min-width:0;overflow-wrap:anywhere}
+.qrow .link[data-q=remove]{margin-left:auto;min-height:44px;flex:none}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:12px 0;padding:12px;border:1px solid var(--rule);border-radius:var(--r);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.versus span:last-child{text-align:right}
+.versus span:nth-child(2){color:var(--muted);font-weight:400}
+@media(prefers-reduced-motion:no-preference){
+ .qfinal.celebrate svg{animation:raiseCup .68s ease-out both}
+}
+@keyframes raiseCup{0%{opacity:0;transform:translateY(16px) scale(.65)}65%{opacity:1;transform:translateY(-4px) scale(1.12)}100%{transform:none}}

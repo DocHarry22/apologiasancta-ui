@@ -1,3 +1,5 @@
+PASS 576 simulated 0.10.0 upgrades across 9 lesson counts, 8 cases and 8 debate steps, active and scored history, recall, notes, bookmarks, theme overrides and Watch storage.
+PASS 54 simulated backup merges from ApologiaSancta-0.10.0.apk using scripts from signed APKs, including lower counts and declining title import.
 PASS 288 simulated v0.9.0 in-place upgrades across 9 lesson levels, 8 cases and all 4 exchange states. Original questions, choices, scores, notes, themes, Watch storage, resumed assessment and restored history checked.
 PASS 54 simulated backup merges from ApologiaSancta-0.9.0.apk using scripts from signed APKs, including lower counts and declining title import.
 PASS 9 simulated same-origin Feed 0.8.1 upgrades with shared local storage, debate save, restart and export/restore. Native lesson counts simulated.

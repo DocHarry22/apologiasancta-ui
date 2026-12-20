@@ -55,7 +55,7 @@ final class Lan implements Closeable {
             if(in.readInt()!=SIGNATURE)return;
             String[] fields=new String[SIZE];
             for(int i=0;i<SIZE;i++){fields[i]=in.readUTF();if(fields[i].length()>128)return;}
-            String response=json(game.run(fields,true));
+            String response=json(game.receive(fields,conn.getInetAddress().getHostAddress()));
             DataOutputStream out=new DataOutputStream(new BufferedOutputStream(conn.getOutputStream()));
             out.writeInt(SIGNATURE);out.writeUTF(response);out.flush();
         }catch(IOException|RuntimeException ignored){}

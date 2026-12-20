@@ -16,7 +16,7 @@ function onlinePanel(s){
  const button=(cmd,text,style='')=>`<button class="btn wide ${style}" data-action="online-${cmd}">${text}</button>`;
  const titles={idle:'Check for a new version',checking:'Checking GitHub…',error:'Update check failed',current:'Version checked',available:'Update available',ready:'Ready to install',downloading:'Downloading',verifying:'Verifying download',permission:'Install permission',installing:'Android installer'};
  return `<div class="updateCard" data-state="${state}">
- <div class="line"><b>Apologia Sancta Feed</b><small>v${esc(s.current||'0.10.0')}</small></div>
+ <div class="line"><b>Apologia Sancta Feed</b><small>v${esc(s.current||'0.11.0')}</small></div>
  <h3>${titles[state]}${s.target?' · '+esc(s.target):''}</h3>
  <p class="small" role="status">${esc(s.message||'Check the latest signed release on GitHub.')}</p>
  ${busy?`<progress aria-label="Update progress" max="100" ${state==='downloading'&&pct!==null?'value="'+pct+'"':''}></progress>${s.received?`<small class="updateSize">${(s.received/1048576).toFixed(1)} MB ${pct===null?'':' · '+pct+'%'}</small>`:''}`:''}

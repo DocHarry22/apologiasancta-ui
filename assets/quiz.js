@@ -44,7 +44,56 @@ const arena=(()=>{
   const clipTopic=clipCase();
   if(clipTopic)return `<a class="link" href="#watch/feed">${icon('back',18)} Feed</a><div class="block"><span class="label">Clip quiz · ${esc(clipTopic.tag)}</span><h2>${esc(clipTopic.title)}</h2><p>Four questions · 30 seconds each · Mixed levels</p><p class="small">Use the same trusted private Wi-Fi. Give friends your address and room code. They can join from Quiz. Local traffic is unencrypted.</p>
     <label class="qform">Nickname<input id="qName" value="${esc(displayName())}" maxlength="22"></label><div id="formError" role="alert"></div><div class="buttons">${btn('create','Host clip quiz')}<a class="btn faint" href="#quiz">Other rooms</a></div></div>`;
-  return roomPage(meta,selected,form,last,filter);
+  return roomPage(meta,selected,form,last,filter,seasonCard());
+ }
+ const formatHelp={
+  classic:'Private practice · 2–20 players · Study drafts',
+  pairs:'Bring an even group of 2–20. At the start, adjacent titles pair up. Beat your rival on the same timed questions.',
+  daily:'2–20 players. Each room tier gets one set per UTC day. Rematches repeat today’s set.',
+  duel:'All levels · Two players face the same eight debate decisions. Pick the strongest response in 30 seconds. Each is worth 100 points.'
+ };
+ document.addEventListener('change',e=>{
+  if(e.target.id!=='qFormat')return;
+  const value=e.target.value;
+  $('#duelTopic').hidden=value!=='duel';
+  $('#quizTopic').hidden=value==='duel';
+  $('#formatHint').textContent=formatHelp[value]+(value==='classic'?'':' Private study drafts · Feed 0.11+')
+ });
+ // Device-only practice log. No player names, credentials, course progress or public ratings.
+ const seasonKey='as.competition.v1';
+ const month=()=>new Date().toISOString().slice(0,7);
+ function season(){
+  try{
+   const x=JSON.parse(localStorage.getItem(seasonKey));
+   if(x?.month===month()&&Array.isArray(x.rows))return x.rows.filter(r=>r&&typeof r.id==='string'&&Number.isInteger(r.points)&&r.points>=0&&r.points<=800).slice(-100)
+  }catch{}
+  return []
+ }
+ function outcome(m){
+  const rival=m.players.find(p=>p.name===m.rival);
+  const opposing=rival?rival.score:Math.max(...m.players.filter(p=>p.name!==m.me).map(p=>p.score));
+  return m.score===opposing?'Draw':m.score>opposing?'Win':'Loss'
+ }
+ function saveResult(m){
+  if(!m.format||m.format==='classic')return;
+  const rows=season();
+  if(rows.some(r=>r.id===m.match))return;
+  rows.push({id:m.match,points:m.score,win:outcome(m)==='Win',perfect:m.score===m.total*100});
+  try{localStorage.setItem(seasonKey,JSON.stringify({month:month(),rows:rows.slice(-100)}))}
+  catch{toast('Season result could not be saved. Check free space.')}
+ }
+ function seasonCard(){
+  const rows=season(),wins=rows.filter(r=>r.win).length;
+  const awards=[wins&&'First win',wins>=5&&'Five wins',rows.some(r=>r.perfect)&&'Perfect round'].filter(Boolean);
+  return `<details class="rules"><summary>My season · ${month()} · ${wins} wins</summary>
+    <p>${rows.length} matches · Best score ${Math.max(0,...rows.map(r=>r.points))} pts</p>
+    <p>${awards.length?icon('quiz',16)+' '+awards.join(' · '):'Win a match or get every answer right to earn a badge.'}</p>
+    <small>Last 100 pairs, cups and duels this UTC month on this device. Separate from lesson progress and study backups.</small></details>`
+ }
+ function pairing(m){
+  if(!m.rival)return '';
+  const p=m.players.find(v=>v.name===m.rival);
+  return `<div class="versus"><span>${m.phase==='results'?outcome(m):'You'} · ${m.score}</span><span>vs</span><span>${esc(p.name)} · ${p.score}</span></div>`
  }
  function players(list,ranked=false){
   let previous=-1,place=0;
@@ -54,7 +103,7 @@ const arena=(()=>{
    return `<div class="qrow ${p.name===model.me?'self':''}">
    <span class="qnum">${ranked?place:esc(Array.from(p.name)[0].toUpperCase())}</span>
    <div><b>${esc(p.name)}${p.name===model.me?' (You)':''}</b><small>${esc(p.level)}</small></div>
-   ${ranked?`<strong>${p.score}</strong>`:''}</div>`
+   ${ranked?`<strong>${p.score}</strong>`:model.host&&p.name!==model.me?`<button class="link" data-q="remove" data-seat="${p.seat}" aria-label="Remove ${esc(p.name)}">Remove</button>`:'' }</div>`
   }).join('')}</div>`
  }
  function rankings(){
@@ -68,11 +117,12 @@ const arena=(()=>{
  }
  function lobby(m){
   return `<div class="intro"><h1>Quiz room</h1><small>${m.host?'Hosting':'Joined'}</small></div>${crown()}
+  ${m.format&&m.format!=='classic'?`<p class="small">${m.day?esc(m.day)+' UTC · ':''}${formatHelp[m.format]} Private practice · Study drafts</p>`:''}
   ${m.host?`<section class="block invite"><div class="line"><strong>Room code</strong><b class="code">${esc(m.code)}</b></div>
   <p class="small">Keep this app open. On another phone, choose Quiz → Join quiz and enter this Wi-Fi address and code.</p>
   <div class="line"><b class="qaddress">${esc(m.share)}</b>${btn('copy',icon('copy')+' Copy','faint')}</div></section>`:''}
   <div class="hgroup"><h2>Players</h2><span class="mode">${m.players.length} joined</span></div>${players(m.players)}
-  ${m.host?`<div class="buttons"><button class="btn" data-q="start" ${m.players.length<2?'disabled':''}>Start quiz ${icon('arrow')}</button></div>${m.players.length<2?'<p class="small">Waiting for at least one more player.</p>':''}`:'<div class="block soft">Waiting for the host to start.</div>'}
+  ${m.host?`<div class="buttons"><button class="btn" data-q="start" ${m.players.length<2||(m.format==='pairs'&&m.players.length%2)?'disabled':''}>Start quiz ${icon('arrow')}</button></div>${m.players.length<2?'<p class="small">Waiting for at least one more player.</p>':m.format==='pairs'&&m.players.length%2?'<p class="small">One more player needed for pairs.</p>':''}`:'<div class="block soft">Waiting for the host to start.</div>'}
   ${exitButton(m)}
   ${m.host?btn('manage','Manage rooms','faint'):''}`
  }
@@ -82,7 +132,7 @@ const arena=(()=>{
   return `<div class="line qtitle"><div class="row">${icon('quiz')} ${esc(m.roomName)}</div><span class="meta">● LIVE</span></div>
    <div class="line"><b>Question ${m.n+1} of ${m.total}</b>${show?'<span class="mode">Round closed</span>':'<span id="qclock">…</span>'}</div>
    <div class="scores" style="grid-template-columns:repeat(${m.total},1fr)">${Array.from({length:m.total},(_,i)=>`<i class="${i<=m.n?'pass':''}"></i>`).join('')}</div>
-   <h1>${esc(m.prompt)}</h1>
+   ${pairing(m)}<h1>${esc(m.prompt)}</h1>
    ${m.options.map((v,i)=>`<button class="opt ${show&&i===m.correct?'right':i===m.choice?show?'wrong':'chosen':''}" data-q="answer" data-choice="${i}" ${locked||show?'disabled':''}><span class="ordinal">${'ABCD'[i]}</span><span>${esc(v)}</span>${i===m.choice?icon('check',18):''}</button>`).join('')}
    ${show?`<div class="block soft"><h3>${m.choice===null?'Time expired':m.choice===m.correct?'Correct · +100':'Review the answer'}</h3><p>${esc(m.why)}</p><small>${esc(m.source)}</small></div>`:`<div class="line qstatus"><b>${locked?'Answer locked':'Tap once to lock in'}</b><small id="qcount"></small></div>`}
    <div class="line qstatus"><b>${m.score} pts</b><button class="link" data-q="board">Standings ↑</button></div>
@@ -91,9 +141,10 @@ const arena=(()=>{
  }
  function finish(m){
   const top=m.players.filter(p=>p.score===m.players[0].score);
-  return `<div class="qfinal"><span class="label">Quiz results</span>${icon('quiz',60)}
+  return `<div class="qfinal ${m.format&&m.format!=='classic'&&outcome(m)==='Win'&&!motionOff()?'celebrate':''}"><span class="label">Quiz results</span>${icon('quiz',60)}
   <h1>${m.players[0].score===0?'Match complete':top.length>1?'Joint winners':'Winner'}</h1>
   <h3>${m.players[0].score===0?'No points this time':top.map(p=>esc(p.name)).join(' &amp; ')}</h3></div>
+  ${pairing(m)}${m.format&&m.format!=='classic'?seasonCard():''}
   <div id="qinline">${rankings()}</div>
   <div class="buttons">${btn('review',review?'Hide answers':'Review answers')}${m.host?btn('rematch','Rematch','faint'):''}</div>
   ${review?`<div id="qreview">${m.review.map((q,i)=>`<div class="block"><div class="meta">${i+1} · ${q.choice===q.correct?'Correct':q.choice===null?'Timed out':'Missed'}</div><h3>${esc(q.prompt)}</h3>
@@ -168,6 +219,7 @@ const arena=(()=>{
     display(true);scrollTo(0,0);return
    }else{model=data;
     if(data.phase==='results'&&data.match!==last?.match){
+     saveResult(data);
      last={players:data.players,match:data.match,level:data.level,me:data.me,roomName:data.roomName};
      try{sessionStorage.setItem('as.last.match',JSON.stringify(last))}catch{}
     }
@@ -289,9 +341,16 @@ const arena=(()=>{
    if(cmd==='create'&&$('#roomSelect')?.value)selected=Number($('#roomSelect').value);
    const name=$('#qName').value.trim();
    if(!name){$('#qName').focus();$('#formError').textContent='Enter a nickname first.';return}
-   send(cmd,{name,host:$('#qHost')?.value.trim(),room:clipCase()?0:selected,case:clipCase()?.id||'',code:$('#qCode')?.value.trim().toUpperCase()});return
+   const format=clipCase()?'classic':$('#qFormat')?.value||'classic';
+   send(cmd,{name,host:$('#qHost')?.value.trim(),format,room:clipCase()||format==='duel'?0:selected,case:format==='duel'?$('#qTopic').value:clipCase()?.id||'',code:$('#qCode')?.value.trim().toUpperCase()});return
   }
 
+  if(cmd==='remove'){
+   const target=model.players.find(p=>p.seat===Number(b.dataset.seat));
+   if(target)modal('Remove player?',`<p>Block ${esc(target.name)}’s device address for the rest of this room?</p><div class="buttons">${btn('cancel','Cancel','outline')}<button class="btn" data-q="confirmRemove" data-seat="${target.seat}">Remove</button></div>`);
+   return
+  }
+  if(cmd==='confirmRemove'){sheet.close();send('remove',{choice:Number(b.dataset.seat)});return}
   if(cmd==='copy'){share();return}
   if(cmd==='board'){board();return}
   if(['level','overall'].includes(cmd)){

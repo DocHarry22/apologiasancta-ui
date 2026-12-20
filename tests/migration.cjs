@@ -22,6 +22,37 @@ function boot(files,passed,data={}){
  }};
 }
 (async()=>{
+ if(process.argv[2].endsWith('0.10.0.apk')){
+  let probes=0;
+  for(let n=0;n<=8;n++)for(const id of ['peter','john','grace','saints','firstborn','cross','christmas','nicaea']){
+   const saved={},old=boot(a,n,saved);
+   old.run(`state.name='Pilgrim';state.scores.grace=2;state.notes.peter='Keys';state.saved=['grace'];state.look=appearance({all:'galaxy',overrides:{home:'tower',quiz:'arena',learn:'manuscript'}});persist();location.hash='#debate/${id}'`);
+   saved['apologia.watch.v1']=JSON.stringify({items:[],stars:['cross']});
+   const act=(ctx,r)=>ctx.run(`debate.act({round:${r},choice:${r%2}})`);
+   for(let r=0;r<8;r++){
+    if(r===3)old.run("debate.act({op:'assess'})");
+    act(old,r);
+    if(r===7)old.run(`state.debates.${id}.records[0].at=Date.now()-90000000;persist();debate.act({op:'recall',choice:'1'})`);
+    const copy={...saved},now=boot(b,n,copy);
+    now.run(`location.hash='#debate/${id}';render()`);
+    assert.deepEqual(copy,saved);
+    assert.equal(now.run("JSON.stringify(state)"),old.run("JSON.stringify(state)"));
+    if(r<7){
+     if(r===2)now.run("debate.act({op:'assess'})");
+     act(now,r+1);
+     assert.equal(now.run(`state.debates.${id}.a.length+(state.debates.${id}.more||[]).length`),r+2);
+    }else{
+     now.run('exportData()');
+     const next=boot(b,n);await next.restore(now.backup(),true);
+     assert.equal(next.run(`state.debates.${id}.recall`),1);
+     assert.equal(next.run(`state.debates.${id}.records[0].answers.join('')`),'01010101')
+    }
+    assert.equal(now.count(),n);assert.equal(copy['apologia.watch.v1'],saved['apologia.watch.v1']);probes++;
+   }
+  }
+  console.log('PASS '+probes+' simulated 0.10.0 upgrades across 9 lesson counts, 8 cases and 8 debate steps, active and scored history, recall, notes, bookmarks, theme overrides and Watch storage.');
+ }
+
  if(process.argv[2].endsWith('0.9.0.apk')){
   const ids=['peter','john','grace','saints','firstborn','cross','christmas','nicaea'];
   let probes=0;

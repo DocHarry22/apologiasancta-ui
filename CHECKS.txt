@@ -15,7 +15,7 @@ Signer #1 key size (bits): 3072
 Signer #1 public key SHA-256 digest: e9b549d9117ba290ccb0477a4e40e2faf259620564544a6682094de679b96ae5
 Signer #1 public key SHA-1 digest: ae0c74d6b8a9bf60af646b27ac41cc166f16f85c
 Signer #1 public key MD5 digest: f5fd81bba88611457084f455ddab82b6
-package: name='za.co.docheng.apologiasancta.feed' versionCode='12' versionName='0.10.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='za.co.docheng.apologiasancta.feed' versionCode='13' versionName='0.11.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 sdkVersion:'26'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.INTERNET'
@@ -24,11 +24,16 @@ uses-permission: name='android.permission.POST_NOTIFICATIONS'
 uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
 launchable-activity: name='za.co.docheng.apologiasancta.local.MainActivity'  label='' icon=''
 PASS DEX bridge and all 34 embedded assets match the source
-APK SHA-256 3a10ecd7e7de6cdc805b852eba2489b5da8762643639e8329e8f6cf7285770cd
+APK SHA-256 374ef8ca9a7f731b6432a19d553e2a008835a4aff6d5a02c4f2fb39594211cd5
 PASS All eight mixed-level clip games, four unique questions each, correct case reviews and no lesson advancement
 PASS All eight lessons, wrong answers, attempt reuse, sequence, gates and ledger reload
 PASS 7 concurrent matches, 14 clients, 44 rounds, title access, host controls, locked answers, review, rematches and timeout
 PASS Private IPv4 address validation
+PASS Adjacent-title pairs, odd lobby rejected, title locks, room and token isolation, 12 concurrent answers yield one lock, deadline and reconnect
+PASS Daily cup reproducible per UTC date in all 7 tiers, next day rollover, open deck unchanged
+PASS 8 duels × 8 decisions from Stage 10, evidence and charity rounds, 800 vs 400, two-seat cap, rematch and stale submission
+PASS Lost join response recoverable after start, wrong peer blocked, retry retired on authenticated poll
+PASS Host removal and address block, independent join/request limits and recovery, owner inactivity expiry
 PASS v0.5 ledger simulation at all 9 checkpoints, next lesson, title thresholds, rollback refusal, write failure and recovery
 PASS Update filter accepts a matched newer APK, rejects wrong package, different or absent signer, same or lower version, partial and oversized files
 PASS Media routing, share link normalization, external fallback, direct streams and 17 unsupported inputs
@@ -47,6 +52,7 @@ PASS Six positions, 4,608 scored paths, all seven dimensions, source coverage, i
 PASS All eight delayed recall gates with simulated time, persistent single submission and no change to debate best.
 PASS Chromium offline filtering, assessment reload, Home resume, 7/8 report, CCC explanation, saved history, four Quiz themes, 320 and 412 px with text scaling.
 PASS Chromium home in four themes at 320, 360, 412 and 768 px, touch ascent, all windows, locate, locked gate, offline debate reload, references, retry and passed review. Android bridge simulated.
+PASS Chromium 320px in 4 themes, 2 isolated profiles, Java loopback duel, lost join and answer replies, malformed state, locked pick after reload, 800–0, victory motion on and off, one badge record, rematch and removal. Android bridge simulated.
 PASS Simulated clip focus, mute, pause on exit, automatic advance, previous, next and reduced motion.
 PASS All six live view templates under each of four themes and default reset
 PASS Feed competition route opened the selected four-question case via the real game engine
@@ -65,7 +71,7 @@ PASS res/raw/cross.mp4 matches the packaged copy. Full 35 seconds decoded. H.264
 PASS res/raw/christmas.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. ab51da90c8c7715ab3ec93697593dc8dc0b92b54167786d0407f1fa6e2ecd988
 PASS res/raw/nicaea.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. d36092b93606bd6850322b6bfefb21860d3676dd6e92bb69ff35feafa7a94ce2
 Tests run on a development machine. Android installation, hardware and physical Wi-Fi were not tested.
-PASS Feed signing certificate, v2 + v3 verification, launcher, package and build 11 → 12
+PASS Feed signing certificate, v2 + v3 verification, launcher, package and build 12 → 13
 PASS Real signed metadata + APK via simulated transport. Progress, cancellation, staging, rejection of tampering, truncation, oversize, same/older build, wrong identity and mismatched version.
 PASS Unchanged study origin, profile, lesson ledger and Watch data keys. Static APK comparison only.
 PASS Installer bootstrap, saved command, share and download modes, rejection of altered manifest, signature, APK and older version. Network and Android intents simulated.
@@ -76,4 +82,3 @@ PASS arena
 PASS Watch and 6 navigation buttons at 9 screen widths × 4 themes in Chromium
 PASS Chapter seek and resume dispatch, restart, bookmark, Saved link, case link and practice quiz
 PASS Local picker and URL form with simulated bridge, escaping, persistence, edit and remove. No external page requests.
-The standalone Watch Chromium test initially expected answer buttons immediately after Try quiz. Updated the test to fill the existing written rehearsal, compare the answer and tap Start quiz. The complete Watch UI rerun passed.

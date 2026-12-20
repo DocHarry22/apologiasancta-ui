@@ -56,7 +56,7 @@ function lessonPage(meta){
  ${debate.link(c)}
  <details><summary>What will the check cover?</summary><p>${esc(c.hinge)}</p><p>${esc(c.long)}</p><p>${esc(c.limit)}</p><p>Get both answers right in the same attempt to progress.</p></details></article>`
 }
-function roomPage(meta,selected,form,last,filter){
+function roomPage(meta,selected,form,last,filter,season=""){
  const {rooms,tier,canHost,share}=meta;
  const choice=rooms[selected]||rooms[0];
  const roomBox=(i)=>{
@@ -73,7 +73,13 @@ function roomPage(meta,selected,form,last,filter){
  <a href="#practice">${icon('practice',21)} Practise solo ${icon('next',15)}</a></div>
  <a class="debateLink" href="#debate">${icon("reply",21)}<span>Debate simulator<small>8 cases · Play offline</small></span>${icon("next",17)}</a>
  ${form?`<div class="block qform" id="qform"><div class="line"><h3>${entering?'Join room':'Host a room'}</h3><button aria-label="Close form" class="icon" data-q="dismiss">${icon('close')}</button></div>
- ${entering?'':`<label>Choose a room<select id="roomSelect">${rooms.map((r,i)=>`<option value="${i}" ${i===selected?'selected':''} ${i>tier?'disabled':''}>${esc(r.name)}${i>tier?' · Locked':''}</option>`).join('')}</select></label>`}
+ ${entering?'':`<label>Match format<select id="qFormat">
+ <option value="classic">Classic quiz</option><option value="pairs">Title pairs · 1 vs 1</option>
+ <option value="daily">Daily cup · room standings</option><option value="duel">Debate duel · 2 players</option>
+ </select></label>
+ <p class="small" id="formatHint" aria-live="polite">Private practice · 2–20 players · Study drafts</p>
+ <label id="duelTopic" hidden>Debate case<select id="qTopic">${meta.track.map(id=>`<option value="${esc(id)}">${esc(byId(id).tag)}</option>`).join('')}</select></label>
+ <label id="quizTopic">Choose a room<select id="roomSelect">${rooms.map((r,i)=>`<option value="${i}" ${i===selected?'selected':''} ${i>tier?'disabled':''}>${esc(r.name)}${i>tier?' · Locked':''}</option>`).join('')}</select></label>`}
  <label>Nickname<input id="qName" maxlength="22" autocomplete="off" placeholder="Your display name" value="${esc(state.name)}"></label>
  ${entering?'<label>Host Wi-Fi address<input id="qHost" maxlength="15" inputmode="decimal" autocapitalize="none" autocomplete="off" placeholder="192.168.1.25"></label><label>Room code<input id="qCode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="5 characters"></label>':''}
  <p id="formError" class="error" role="alert"></p><button class="btn wide" data-q="${entering?'join':'create'}">${entering?'Join room':'Create room'} ${icon('arrow',18)}</button>
@@ -84,5 +90,6 @@ function roomPage(meta,selected,form,last,filter){
  <div class="qrows">${indexes.map(roomBox).join('')}<details class="moreRooms"><summary>All rooms and requirements</summary>${rooms.map((_,i)=>roomBox(i)).join('')}<a class="link" href="#quiz/path">Title path ${icon('arrow',15)}</a></details></div>
  <div class="line"><h2>Room standings</h2><div class="rankSwitch">${['overall','level'].map((k,i)=>`<button data-q="history" data-view="${k}" aria-pressed="${filter===k}">${i?'My level':'Overall'}</button>`).join('')}</div></div>
  ${last?`<p class="small">Last match · ${esc(last.roomName)}</p><div class="qrows">${history.map((p,i)=>`<div class="qrow ${p.name===last.me?'self':''}"><b>${history.findIndex(v=>v.score===p.score)+1}</b><span class="qnum">${esc(Array.from(p.name)[0])}</span><div>${esc(p.name)}${p.name===last.me?' (You)':''}<small>${esc(p.level)}</small></div><strong>${p.score}</strong></div>`).join('')}</div>`:'<div class="block small">Complete a live quiz to see results here. During a match, tap Standings to compare scores.</div>'}
- <details class="rules"><summary>How to play</summary><p>Use the same room code to play together. Each correct answer earns 100 points. Your first answer is final. Ties share a rank. The host advances each round. Pass both questions in a lesson to advance along the title path.</p></details>`;
+ ${season}
+ <details class="rules"><summary>How to play</summary><p>Use the same room code to play together. Each correct answer earns 100 points. Your first answer is final. Ties share a rank. Title pairs match adjacent titles in join order within each title. Daily cup questions repeat within the same room tier and UTC date. Duel opponents answer the same eight prompts. Competitive formats require Feed 0.11 or later and allow one entry per device address. Results are private practice with no course credit. The host advances each round. Pass both questions in a lesson to advance along the title path.</p></details>`;
 }

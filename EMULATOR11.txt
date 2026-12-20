@@ -1,0 +1,40 @@
+Stage 11 · Android evidence and open checks
+Base fbc877090194632970fce140c606258c33a499e0 · Feed 0.10.0 (12)
+Candidate Feed 0.11.0 (13) · za.co.docheng.apologiasancta.feed
+APK SHA-256 374ef8ca9a7f731b6432a19d553e2a008835a4aff6d5a02c4f2fb39594211cd5
+
+Prior evidence only (see EMULATOR.txt for Stage 10)
+The 11 → 12 update retained the package UID and data directory on the Android 11 AVD.
+There was no populated physical profile in that test. Two system process crashes
+reported Lost network stack. System UI stopped responding. The app was resumed
+and parts of the Home screen were captured behind the dialog. The artwork,
+interaction sequence and motion could not be confirmed.
+
+Stage 11 baseline control · INCONCLUSIVE
+No separate stable accelerated AVD or physical Android target was available.
+One bounded recovery pass on the existing dedicated Sancta10 AVD. Android 11/API 30,
+480 × 960, software CPU and SwiftShader, 2 cores, 1536 MiB RAM, no snapshot, no wipe.
+Limit 600 seconds. Baseline left in place. Plan was to check OS health, unlocked user,
+Settings launch and hierarchy before opening Feed. Stop at first unreliable control.
+2026-12-20 22:17:27–22:23:38 UTC (21 December local time in South Africa).
+Boot property observed at 334 s. Emulator log reported Boot completed in 329280 ms.
+Crash buffer capture empty. The 20 s bounded system log read produced an incomplete
+10,429 bytes ending at Starting phase 480. The health step failed (script exit 1).
+No unlocked-user result, Settings control, app launch, new native screenshot or taps.
+No evidence isolating a Feed defect. The old System UI issue is still open.
+No second attempt. No Stage 11 install, uninstall, package change or data clear.
+
+Local control log fingerprints (raw environment logs excluded from distribution)
+6547684a5c11163ad6f0727518b8655bb6261a03d07b989a973a45a0406dd431  comparison.log
+5502e3764083c6d68b7f8423478c90dce94bb39e8b6fbe676fc205d34ca765ca  system.txt
+84d4416cc7cd88dd3c13daf07f2d4f6870fb151c83c8529e7620b1285e9cc82b  boot.log
+
+Still required on a stable Android target
+• Confirm same-package 12 → 13 installation and the Android installer handoff.
+  Compare populated lesson ledger, titles, active debate, recall, scores, notes, saved
+  cases, Watch files and grants, theme overrides and update preferences before and after.
+• Observe launch, background artwork, safe areas, scrolling, tower gestures, all four
+  themes, duel play and victory/reduced motion in Android WebView.
+• Verify two physical phones on trusted private Wi-Fi. Test invitation, room boundary,
+  scoring, loss and recovery on the same address, expiry, rematch, removal and closure.
+• Host tests in CHECKS.txt and MIGRATION.txt do not establish these device results.
