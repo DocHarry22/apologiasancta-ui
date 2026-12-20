@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BT="${BT:-${ANDROID_SDK_ROOT:?}/build-tools/36.0.0}"
-prior="${1:-ApologiaSancta-0.10.0.apk}"
+prior="${1:-ApologiaSancta-0.11.0.apk}"
 read -r code ver digest < latest.txt
 apk="ApologiaSancta-$ver.apk"
 test "$(sha256sum "$apk"|cut -d' ' -f1)" = "$digest"
@@ -29,7 +29,7 @@ java -cp .build/test za.co.docheng.apologiasancta.local.ReleaseChecks .build/pri
 python3 - "$prior" "$apk" <<'PY'
 import zipfile,sys
 a,b=[zipfile.ZipFile(f) for f in sys.argv[1:]]
-for path in ['assets/debate.js','assets/progress.js','assets/watch.js','assets/cases.js','assets/shorts.js','assets/feed.js']:
+for path in ['assets/quiz.js','assets/tower.js','assets/debate.js','assets/progress.js','assets/watch.js','assets/cases.js','assets/shorts.js','assets/feed.js']:
     assert a.read(path)==b.read(path),path
 for apk in [a,b]:
     assert b'apologia.sancta.local.v1' in apk.read('assets/app.js')

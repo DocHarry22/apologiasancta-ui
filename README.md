@@ -1,6 +1,10 @@
 # Apologia Sancta Feed · Android
 
-[Download the signed APK](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.11.0.apk) · [Current release record](latest.txt) · [Test results](CHECKS.txt)
+## Stage 12 · Apologia Graph
+
+**Development review only** · Feed 0.12.0 (14). Based on [Stage 11](https://github.com/DocHarry22/apologiasancta-ui/commit/d21530e2abaffb87cdd55b1a612951af4da22ba6). The stable updater remains on android-local. The release metadata in this review branch is a signed test fixture for build 14. Native checks remain open.
+
+[Review APK](ApologiaSancta-0.12.0.apk) · [Graph guide and screenshots](evidence/stage12/README.md) · [Source review](evidence/stage12/SOURCES.md) · [Host checks](CHECKS.txt) · [Migrations](MIGRATION.txt) · [Native status](EMULATOR12.txt) · [Review hashes](STAGE12.sha256)
 
 ## Stage 11 · Private competition
 
@@ -16,36 +20,6 @@ Choose **Quiz → Host a room → Match format**. Everyone uses the same trusted
 
 The [room engine](src/za/co/docheng/apologiasancta/local/Game.java) owns the deck, deadline, points and seat assignments. A competition allows one seat per guest address. A host may remove a lobby player and block that address for this room. Join attempts and commands have separate limits. An interrupted join can retry with the same nickname and invitation while the app retains the pending request. After joining, the session ticket supports temporary interruptions on the original address. Ending the host process ends the room. Keep addresses and codes private. Traffic remains unencrypted and a modified peer can misreport progress. These controls are for trusted practice.
 
-### Release checks
-
-Stage 10 base [fbc8770](https://github.com/DocHarry22/apologiasancta-ui/commit/fbc877090194632970fce140c606258c33a499e0). The previous [release inventory](https://github.com/DocHarry22/apologiasancta-ui/blob/fbc877090194632970fce140c606258c33a499e0/STAGE10.sha256) applies at that revision only.
-
-[Source inventory](SOURCE.sha256) · [Current hashes](STAGE11.sha256) · [Host checks](CHECKS.txt) · [Simulated upgrades](MIGRATION.txt) · [Native evidence and pending checks](EMULATOR11.txt)
-
-Verify with `sha256sum -c SOURCE.sha256 && sha256sum -c STAGE11.sha256`. The source inventory covers the manifest, Java, assets, resources, licences, media sources, scripts and tests. The signing material stays outside this tree. The Android recovery pass stopped during the system control. No Stage 11 native installation or physical Wi-Fi pass is claimed.
-
-
-## Stage 10 · Debate Simulator
-
-Open **Quiz → Debate simulator**, choose an opponent and pick a case. You can also enter from a lesson, a saved case or the interactive tower. The same simulator handles a new conversation, a v0.9.0 conversation and a saved review.
-
-| Practice position | Specific question | Starting point |
-| --- | --- | --- |
-| Protestant, using a Reformed confession | Peter, justification or intercession | [Westminster 25, 11 and 21](https://www.opc.org/wcf.html) |
-| Muslim | What do the sources say about Jesus’ death? | [Qur’an 4:157–158](https://quran.com/4/157) and 1 Corinthians 15 |
-| Atheist | Was belief in Christ’s divinity invented in 325? | [Ignatius, Ephesians 18](https://www.newadvent.org/fathers/0104.htm) |
-| Jehovah’s Witness | Does John 17:3 exclude the Son? | John 17 and John 20, with the Witness reading linked in the case |
-| Historical heresies | A reconstructed Arian argument about the Son | Colossians 1 and CCC 241–242 |
-| Biblical sceptic | How does Jeremiah’s description apply to a modern decoration? | Jeremiah 10 and Luke 2 |
-
-The examples are authored practice positions. A person may disagree with the example assigned to their group. Source notes, alternative replies and the reasoning behind each mark are available offline. Opening an original external document needs a connection.
-
-### Assessment
-
-The original exchange still earns up to 3 points. Select **Complete assessment** after the follow-up to add five choices. The scorecard gives up to 8 points across seven criteria. Argument strength earns one point for a responsive opening and one for selecting evidence that answers the actual branch question. Logical consistency earns one for the follow-up. Biblical accuracy, historical evidence, Catholic doctrinal accuracy, clarity and charity each earn one. Open any score row to see the supporting reason and source. The [charity check](https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_8/iii_offenses_against_truth.html) asks you to give the other person a fair hearing. Writing a reply remains an ungraded, temporary rehearsal. Practice leaves lesson scores, titles and multiplayer results unchanged.
-
-The device saves answer indices after each choice. The original best out of 3 stays separate. The first, strongest and eight most recent completed assessments are retained per case, with duplicates counted once. Reopen a case to reconstruct the exchange, inspect missed evidence and retry. A separate one-question recall exercise opens 24 hours after the first saved assessment, using the device clock. A JSON export includes these records and recall. Merging preserves an unfinished local exchange if both copies have work in progress.
-
 ### Interactive Home and debate practice
 
 - Tap a tower gate to see the lesson, its requirements and any title or room it awards. Continue opens your actual next lesson. Revisit any passed gate without changing your record. Use the arrows or swipe up to explore higher levels, down to return. On short screens use the arrows so the page can scroll. Tap the numbers for the full list or **My level** to re-centre.
@@ -53,9 +27,11 @@ The device saves answer indices after each choice. The original best out of 3 st
 - These are scripted offline study drafts. Reference summaries work offline. Opening original sources needs internet. Each case saves the current round and best completed result. Reopen from Saved, the case, Learn or Quiz. JSON backups include this progress. Debate practice never grants lesson credit. Pass both lesson questions to advance.
 - The simulator follows the Quiz appearance. Home keeps its own appearance. To repeat the mobile simulation, install Playwright and run `CHROME=/path/to/chromium node tests/journey_ui.cjs`.
 
-## Updating directly from Feed
+## Stable updates only
 
-Feed 0.8.1, 0.9.0 and 0.10.0 users can follow the steps below. For 0.8.0, install 0.11.0 from the link above or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
+These instructions retrieve the stable channel. For the Stage 12 review use the review APK linked above.
+
+Feed 0.8.1, 0.9.0 and 0.10.0 users can follow the steps below. For 0.8.0, install the stable [0.11.0 build](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.11.0.apk) or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
 
 1. Tap the Home bell or palette, then **App updates → Check updates**. No folder selection or Termux setup is required.
 2. When a newer signed version is available, save unfinished work and tap **Download & install**. Watch the progress bar or cancel. Checking contacts only the android-local GitHub release branch.
@@ -89,24 +65,24 @@ After the first successful download, run `sancta` for the latest Feed APK. Run `
 
 The installer verifies the signed release metadata with the embedded public key, checks the APK SHA-256 and refuses older releases than its last successful download. It never uninstalls apps or clears storage. The initial script is trusted via GitHub HTTPS. To verify that bootstrap independently, compare its SHA-256 against `24540502f40c025d0d0d3a5d16cb114aa8337dbb01c54556866aff00689659d5`. Android enforces the signing identity for [subsequent updates](https://developer.android.com/google/play/app-updates).
 
-## Maintainers
+## Stage 12 review checks
 
-Use this standalone **android-local** branch only for Feed. It does not share an application ID with the web project’s wrapper. Keep the branch separate from main. The supported package is `za.co.docheng.apologiasancta.feed`. The public signing fingerprint is in `signer.sha256`. Never put a signing key or password in Git.
+The **android-local** branch is the stable Feed channel. This review branch must stay separate until device checks pass. It does not share an application ID with the web project’s wrapper. Keep the branch separate from main. The supported package is `za.co.docheng.apologiasancta.feed`. The public signing fingerprint is in `signer.sha256`. Never put a signing key or password in Git.
 
 Build locally using JDK 21, Android SDK platform and Build Tools 36, Python 3, Node.js 20+, FFmpeg, OpenSSL and `@napi-rs/canvas` for the optional Canvas tests. Export `ANDROID_SDK_ROOT` and set `APOLOGIA_KEY_DIR` to the private directory containing local.p12 and pass outside the repository. Run from the checkout root.
 
 ```bash
-bash build.sh ApologiaSancta-0.11.0.apk
-JOURNEY_UI=1 bash check.sh ApologiaSancta-0.11.0.apk --draw
-bash release.sh
-bash tests/release.sh ApologiaSancta-0.10.0.apk
+# Only for a fresh build in a separate checkout with the matching original signer
+# bash build.sh ApologiaSancta-0.12.0.apk && bash release.sh
+JOURNEY_UI=1 GRAPH_CAPTURE=.build/screens bash check.sh ApologiaSancta-0.12.0.apk --draw
+bash tests/release.sh ApologiaSancta-0.11.0.apk
 bash tests/installer.sh
 node tests/watch_ui.cjs
-node tests/migration.cjs ApologiaSancta-0.10.0.apk ApologiaSancta-0.11.0.apk
+for v in 0.11.0 0.10.0 0.9.0 0.8.1; do node tests/migration.cjs "ApologiaSancta-$v.apk" ApologiaSancta-0.12.0.apk; done
 ```
 
-The most recent release is identified by `latest.txt` and its detached signature. The current installer resolves that record each time. For subsequent releases increment both manifest version fields and update the README direct download and build example. Run `bash publish.sh` to build, verify, commit and push from an authenticated local checkout. It requires a matching remote branch tip and refuses a different signing key. Review any new untracked source before publishing. No background service, paid hosting or GitHub Actions is needed. New changes appear after a maintainer publishes a release.
+Use Playwright and set CHROME to your Chromium executable. Test the existing review APK before rebuilding. Verify SOURCE.sha256 and STAGE12.sha256 with sha256sum -c on the unmodified checkout. Build and release scripts regenerate local files and need the original private signing material. Do not run publish.sh from a review checkout.
 
-`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.11.0.apk`.
+`node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.12.0.apk`.
 
 **Test limits** — Development tests cover the APK signature, packaged videos, rendering logic, storage migration and local game engine. The separate browser layout test requires Chromium and Playwright. Update downloads used simulated transport with the real signed APK. Physical installation, Android permission dialogs, actual Android gestures and playback, live embeds, real Termux prompts and two-phone Wi-Fi were not verified.

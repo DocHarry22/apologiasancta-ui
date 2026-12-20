@@ -15,7 +15,7 @@ Signer #1 key size (bits): 3072
 Signer #1 public key SHA-256 digest: e9b549d9117ba290ccb0477a4e40e2faf259620564544a6682094de679b96ae5
 Signer #1 public key SHA-1 digest: ae0c74d6b8a9bf60af646b27ac41cc166f16f85c
 Signer #1 public key MD5 digest: f5fd81bba88611457084f455ddab82b6
-package: name='za.co.docheng.apologiasancta.feed' versionCode='13' versionName='0.11.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='za.co.docheng.apologiasancta.feed' versionCode='14' versionName='0.12.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 sdkVersion:'26'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.INTERNET'
@@ -23,8 +23,8 @@ uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
 uses-permission: name='android.permission.POST_NOTIFICATIONS'
 uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
 launchable-activity: name='za.co.docheng.apologiasancta.local.MainActivity'  label='' icon=''
-PASS DEX bridge and all 34 embedded assets match the source
-APK SHA-256 374ef8ca9a7f731b6432a19d553e2a008835a4aff6d5a02c4f2fb39594211cd5
+PASS DEX bridge and all 35 embedded assets match the source
+APK SHA-256 604284300fa0c20d1e152f3173bc74ec716bb683d9d61accfcf12f79966d63ec
 PASS All eight mixed-level clip games, four unique questions each, correct case reviews and no lesson advancement
 PASS All eight lessons, wrong answers, attempt reuse, sequence, gates and ledger reload
 PASS 7 concurrent matches, 14 clients, 44 rounds, title access, host controls, locked answers, review, rematches and timeout
@@ -50,6 +50,9 @@ PASS 10 online update dialog states in 4 themes. Check, download, cancel and ins
 PASS 144 debate routes, 24 opening branches, reload after each answer, replay, best score, backup validation, merge and independent study scores.
 PASS Six positions, 4,608 scored paths, all seven dimensions, source coverage, independent charity and clarity, reassessment, stale tap, merge and restart checks.
 PASS All eight delayed recall gates with simulated time, persistent single submission and no change to debate best.
+PASS Connected graph in APK 604284300fa0c20d1e152f3173bc74ec716bb683d9d61accfcf12f79966d63ec 117 nodes, 391 typed relationships with source IDs.
+PASS Chromium, 4 themes × 4 widths, enlarged text, labelled controls, keyboard, arrows, full screen, list, history, search, timeline, path, saved collection reopen, escaping and removal.
+PASS All 117 node views, both directions of every edge and 45 reference entries to 40 reviewed HTTPS destinations. Local archive only. Android handoff not exercised.
 PASS Chromium offline filtering, assessment reload, Home resume, 7/8 report, CCC explanation, saved history, four Quiz themes, 320 and 412 px with text scaling.
 PASS Chromium home in four themes at 320, 360, 412 and 768 px, touch ascent, all windows, locate, locked gate, offline debate reload, references, retry and passed review. Android bridge simulated.
 PASS Chromium 320px in 4 themes, 2 isolated profiles, Java loopback duel, lost join and answer replies, malformed state, locked pick after reload, 800–0, victory motion on and off, one badge record, rematch and removal. Android bridge simulated.
@@ -71,7 +74,7 @@ PASS res/raw/cross.mp4 matches the packaged copy. Full 35 seconds decoded. H.264
 PASS res/raw/christmas.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. ab51da90c8c7715ab3ec93697593dc8dc0b92b54167786d0407f1fa6e2ecd988
 PASS res/raw/nicaea.mp4 matches the packaged copy. Full 35 seconds decoded. H.264 / AAC, 540×960. d36092b93606bd6850322b6bfefb21860d3676dd6e92bb69ff35feafa7a94ce2
 Tests run on a development machine. Android installation, hardware and physical Wi-Fi were not tested.
-PASS Feed signing certificate, v2 + v3 verification, launcher, package and build 12 → 13
+PASS Feed signing certificate, v2 + v3 verification, launcher, package and build 13 → 14
 PASS Real signed metadata + APK via simulated transport. Progress, cancellation, staging, rejection of tampering, truncation, oversize, same/older build, wrong identity and mismatched version.
 PASS Unchanged study origin, profile, lesson ledger and Watch data keys. Static APK comparison only.
 PASS Installer bootstrap, saved command, share and download modes, rejection of altered manifest, signature, APK and older version. Network and Android intents simulated.

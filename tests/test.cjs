@@ -8,7 +8,7 @@ const env={console,setTimeout(){},clearTimeout(){},scrollTo(){},scrollY:0,innerH
 const vmctx=vm.createContext(env);
 const run=(s)=>vm.runInContext(s,vmctx);
 run('const arena={pause(){},mount(){}}');
-for(const file of ['cases.js','appearance.js','destinations.js','research.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','debate.js','app.js'])run(read(file));
+for(const file of ['cases.js','appearance.js','destinations.js','graph.js','research.js','progress.js','stage7.js','shorts.js','watch.js','feed.js','debate.js','app.js'])run(read(file));
 function go(hash){env.location.hash='#'+hash;callbacks.winhashchange()}
 function click(action,extra={}){const button={dataset:{action,...extra}};callbacks.docclick({target:{closest:s=>s==='[data-action]'?button:null}})}
 const ids=run('cases.map(c=>c.id)');

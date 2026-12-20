@@ -48,6 +48,7 @@ const defaults=()=>({format:1,theme:'light',look:appearance(),size:'normal',name
 function validate(d){
  if(d?.format!==1||!Array.isArray(d.saved)||!d.notes||!d.scores||!['light','dark'].includes(d.theme))throw new Error('Invalid backup');
  const out=defaults();
+ if(d.graph)out.graph=graphLibrary.clean(d.graph);
  if(d.debates)out.debates=debate.clean(d.debates);
  out.theme=d.theme;
  out.look=appearance(d.look);
@@ -112,6 +113,7 @@ function catalogue(){
 function saved(){
  const list=cases.filter(c=>state.saved.includes(c.id)||state.notes[c.id]);
  return `<div class="intro"><div><h1>Saved</h1><p class="small">Your debates, bookmarks and cases with personal notes on this device.</p></div></div>
+ ${graphLibrary.shelf()}
  ${watchShelf.saved()}
  ${cases.filter(c=>state.debates?.[c.id]?.a.length||state.debates?.[c.id]?.records?.length).map(debate.link).join("")}
  <div class="deck">${list.length?list.map(c=>item(c)).join(''):empty('saved','Keep a case close','Tap the bookmark beside an objection or write a note as you study.','library','Browse the library')}</div>`;
@@ -141,7 +143,7 @@ function guide(c){
 function mapOf(c){
  const nodes=[['Objection',c.title,c.objection],['Assumption to test',c.hinge,c.views],['Catholic reply',c.refs.slice(0,2).map(r=>r.title).join(' · '),c.brief],['Counterargument',c.ask,c.reply],['Limit','How far does the evidence take us?',c.limit]];
  return `<p class="small">Follow the argument. Tap a step to inspect it.</p><div class="chain">${nodes.map(([label,title,body],i)=>`<details ${i===1?'open':''}><summary><span class="ordinal">${i+1}</span><span><span class="meta">${label}</span>${esc(title)}</span>${icon('down',18)}</summary><p>${esc(body)}</p></details>`).join('')}</div>
- <button class="link" data-action="tab" data-tab="evidence">Inspect the sources ${icon('arrow',18)}</button>`
+ <button class="link" data-action="tab" data-tab="evidence">Inspect the sources ${icon('arrow',18)}</button><a class="link" href="#research/${c.id}/${c.id}">Explore Apologia Graph ${icon("research",18)}</a>`
 }
 function evidence(c){
  return `<section class="block"><h3>Where views differ</h3><p>${esc(c.views)}</p></section>
@@ -223,9 +225,9 @@ function preferences(){
  <div class="line"><b>Appearance</b><button class="btn faint" data-action="theme">${icon('palette')} ${styles[skin()][0]}</button></div>
  <a class="link" href="#library">${icon('library')} Browse all cases</a>
  <a class="link" href="/index.html?check=1">${icon('practice')} Check this device</a>
- <button class="link" data-action="inbox">${icon('bell',17)} App updates ${info.available||onlineInfo().target?'· New APK available':'· '+esc(onlineInfo().current||'0.11.0')}</button>
+ <button class="link" data-action="inbox">${icon('bell',17)} App updates ${info.available||onlineInfo().target?'· New APK available':'· '+esc(onlineInfo().current||'0.12.0')}</button>
  <h3>On this phone</h3>
- ${n!==null?`<div class="storageCheck"><b>${n} / 8 lessons passed</b><small>${state.saved.length} bookmarks · ${Object.keys(state.notes).length} notes · ${Object.keys(state.scores).length} practice results</small></div>`:''}<p class="small">Lessons and solo practice work offline. This app keeps your progress on this phone. An in-place update keeps your earned titles. JSON backups transfer your preferences, notes, bookmarks, debate rounds and solo scores. Restore your own 0.7.1 export to transfer lesson progress and titles. Watch and live matches are excluded.</p>
+ ${n!==null?`<div class="storageCheck"><b>${n} / 8 lessons passed</b><small>${state.saved.length} bookmarks · ${Object.keys(state.notes).length} notes · ${Object.keys(state.scores).length} practice results</small></div>`:''}<p class="small">Lessons and solo practice work offline. This app keeps your progress on this phone. An in-place update keeps your earned titles. JSON backups transfer your preferences, notes, bookmarks, research collections, debate rounds and solo scores. Restore your own 0.7.1 export to transfer lesson progress and titles. Watch and live matches are excluded.</p>
  <div class="buttons"><button class="btn" data-action="export">${icon('export')} Export</button><button class="btn outline" data-action="import">${icon('import')} Restore</button></div>
  ${saved?'<button class="link" data-action="recover">Review pre-update recovery copy</button>':''}
  <input hidden id="loadfile" type="file" accept=".json,application/json"><p id="importStatus" role="alert" class="small"></p>
@@ -235,14 +237,14 @@ function about(){
  modal('Editorial notes',`<p>Eight original Catholic study drafts for practice. These examples have no formal ecclesiastical approval. The objections are paraphrases. Check the linked texts before quoting them.</p>
  <h3>Answer the claim fairly</h3><p class="small">Heresy has a precise meaning involving obstinate denial or doubt after baptism about a truth of divine and Catholic faith. A question alone cannot establish that about a person. Distinguish historical doctrines, Christian disagreements, interfaith dialogue and historical criticism.</p>
  <p class="small">Use the punchy version for a concise challenge. Keep the person’s dignity in view.</p>${refs({refs:[source('CCC 2089',ccc+'part_three/section_two/chapter_one/article_1/i_you_shall_worship_the_lord_your_god_and_him_only_shall_you_serve.html','The Catholic definition of heresy.'),source('CCC 817–818',ccc+'part_one/section_two/chapter_three/article_9/paragraph_3_the_church_is_one,_holy,_catholic,_and_apostolic.html','The Church’s teaching about Christians raised in separated communities.'),verse('1 Peter 3:15–16','1peter/3','Give an account of hope with gentleness and reverence.')]})}
- <p class="small">Android edition ${esc(onlineInfo().current||'0.11.0')} · Illustration generated for Apologia Sancta. Lora and DM Sans are included under the SIL Open Font License.</p>`);
+ <p class="small">Android edition ${esc(onlineInfo().current||'0.12.0')} · Illustration generated for Apologia Sancta. Lora and DM Sans are included under the SIL Open Font License.</p>`);
 }
 function exportData(){window.Sancta.saveBackup(JSON.stringify({...state,lessonCount:studyStorage.count()},null,2))}
 let restoreCandidate=null;
 function previewRestore(parsed,label,lessons=0){
  if(!parsed){toast('No saved copy available.');return}
  restoreCandidate=parsed;
- modal(label,`<p>${parsed.saved.length} bookmarks · ${Object.keys(parsed.notes).length} notes · ${Object.keys(parsed.scores).length} practice scores · ${Object.keys(parsed.debates||{}).length} debates</p>
+ modal(label,`<p>${parsed.saved.length} bookmarks · ${Object.keys(parsed.notes).length} notes · ${Object.keys(parsed.scores).length} practice scores · ${Object.keys(parsed.debates||{}).length} debates · ${parsed.graph?.collections.length||0} research collections</p>
  <p class="small">Merge missing bookmarks and notes, keep your current notes and best scores, and use the saved appearance. Your current lesson count can only increase.</p>
  ${lessons>studyStorage.count()?`<label class="line block"><input type="checkbox" id="restoreLessons" value="${lessons}" checked> Restore ${lessons} of 8 lessons and their titles from my own backup</label>`:''}
  <div class="buttons"><button class="btn outline" data-action="settings">Cancel</button><button class="btn" data-action="restore">Merge backup</button></div>`)
@@ -284,6 +286,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
  const d=b.dataset, [page,id]=route(),c=byId(d.id||id);
  switch(d.action){
+ case 'addGraph':graphLibrary.add(d.list);break;
+ case 'removeGraph':graphLibrary.remove(d.list,d.index);break;
  case 'debate':debate.act(d);break;
  case 'feed':clipFeed.act(d);break;
  case 'watch':watchShelf.act(d);break;
@@ -306,6 +310,10 @@ document.addEventListener('click',e=>{
  case 'import':$('#loadfile').click();break;
  case 'restore':if(restoreCandidate){
   const old=state;state=studyStorage.merge(state,restoreCandidate);
+  if(old.graph||restoreCandidate.graph){
+   try{state.graph=graphLibrary.clean(old.graph,restoreCandidate.graph)}
+   catch{state=old;sheet.close();toast('Merge exceeds 24 collections. No changes made.');break}
+  }
   if(old.debates||restoreCandidate.debates)state.debates=debate.merge(old.debates,restoreCandidate.debates);
   restoreCandidate=null;
   if(!persist()){state=old;sheet.close();toast('No changes made. Check storage and retry.');break}

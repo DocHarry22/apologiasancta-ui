@@ -273,3 +273,71 @@ body:has(.expanded){overflow:hidden}
 @media(max-width:365px){.shortcuts>*{padding:7px 8px}.brand{letter-spacing:-.05em}.tools{gap:0}}
 @media(min-width:851px) and (max-width:1000px){.desktop a{padding-inline:7px}.desktop{gap:2px}.brand{font-size:16px}}
 
+
+/* The argument map and its text view share selection and navigation. */
+.gTools,.gBar,.gGuide,.gRow{display:flex;align-items:center;gap:8px}
+.gTools .search{flex:1;min-width:0;margin:0}
+.gTools .search input{min-width:0;min-height:44px}
+.gTools>button,.gBar button,.gGuide button,#mapPanel [data-map=collect]{display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;color:var(--brand)}
+.gTools>button{border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.observatory button:disabled{color:var(--soft);opacity:.8}
+#mapHits{top:48px;max-height:53vh;overflow:auto;overscroll-behavior:contain;z-index:14}
+#mapHits .gRow{display:flex}
+.mapHeader{scroll-margin-top:var(--cap);gap:6px;padding-block:6px}
+.mapHeader h1{font:700 16px/1.25 var(--serif);margin:0}
+.mapHeader .rankSwitch button{min-height:40px;min-width:44px;padding:4px}
+.mapWindow .starField{height:290px;height:clamp(262px,33dvh,460px)}
+.mapWindow.expanded .starField{height:auto}
+.mapWindow.expanded .gBar{padding-bottom:10px}
+.observatory .orb{display:grid;place-items:center;max-width:41%;padding:7px 10px;min-width:77px;min-height:48px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}
+.orb span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.observatory .orb[data-index="0"]{max-width:46%;min-width:100px;min-height:58px}
+.orb small{display:block;font:700 10px/1.4 DM,sans-serif;letter-spacing:1px;text-transform:uppercase;color:inherit}
+.connections .gArrow{stroke-width:.7;stroke-linecap:round;stroke-linejoin:round}
+.gBar{justify-content:space-between;font:700 13px DM,sans-serif;margin:0 11px 4px}
+.gBar .zoom{position:static;display:flex;border-radius:18px;background:var(--card)}
+.gBar .zoom button+button{border-top:0;border-left:1px solid var(--rule)}
+.gBar #gPage{flex:1}
+.gBar button{font-variant-numeric:tabular-nums}
+#mapPanel .line .row{gap:0}
+#mapPanel .meta{font-size:11px}
+#mapPanel h2{margin:2px 0 12px;max-width:100%;line-height:1.32}
+#mapPanel h3,#sheet h3{margin-top:14px}
+#mapPanel>p{margin:10px 0}
+.gGuide{border:1px solid var(--rule);background:var(--tint);border-radius:14px;gap:0;font:700 13px DM,sans-serif;overflow:hidden}
+.gGuide button{padding:5px 12px;text-align:left}
+.gGuide button:first-child{color:var(--soft);white-space:nowrap}
+.gGuide button+button{border-left:1px solid var(--rule);flex:1;justify-content:space-between}
+.gGuide svg,.gRow svg{flex:none}
+.gRow,.gSaved,.gEdge{width:100%;text-align:left;background:transparent;color:var(--ink);min-height:48px;font-size:calc(14px * var(--read));font-weight:700;line-height:1.43;padding:10px 1px;overflow-wrap:anywhere;border-bottom:1px solid var(--rule)}
+.gRow span{flex:1;min-width:0}
+.gRow svg,.gSaved a{color:var(--brand)}
+.gRow small,.gEdge small{display:block;margin-top:3px;font-size:calc(12px * var(--read));font-weight:400}
+.gRow:hover{background:var(--tint)}
+.gSource{margin-top:10px;padding:0 14px 4px;border-radius:var(--r);background:var(--tint);border:1px solid var(--rule)}
+.gSource .gRow{border:0}
+.gSource p,.gEdge p{font-size:calc(14px * var(--read));font-weight:400;margin:4px 0}
+.gEdge summary{cursor:pointer;padding-block:5px}
+.gEdge[open]{padding:12px;background:var(--tint);border-radius:var(--r)}
+.gEnd{margin:18px 0 0}
+.gIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-bottom:24px}
+.gShelf{margin-block:18px}
+.gShelf .rules{overflow-wrap:anywhere}
+.gShelf h2{margin:0}
+.gShelf .gSaved a{color:var(--brand);min-width:0}
+#makeList{margin:16px 0}
+#gList{padding:14px 18px;background:var(--tint);height:40vh;overflow:auto;overscroll-behavior:contain}
+.expanded #gList{flex:1}
+#gList h2{margin:0}
+.gVisuallyHidden{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+.observatory :focus-visible,.gShelf :focus-visible,.gRow:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.orb:focus-visible{outline-color:var(--gold);outline-offset:3px}
+@media(max-width:370px){
+ .mapHeader{padding-inline:10px;gap:3px}
+ .mapHeader h1{font-size:14px}
+ .gTools .search{padding-inline:8px;gap:5px}
+ .gTools .search input{font-size:13px}
+ .gGuide button{padding-inline:8px}
+ .gIndex{grid-template-columns:1fr}
+}
+@media(max-height:450px){.mapWindow.expanded{overflow:auto}.mapWindow.expanded .starField{min-height:240px}}

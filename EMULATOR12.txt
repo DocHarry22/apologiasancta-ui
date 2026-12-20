@@ -1,0 +1,17 @@
+Stage 12 · Native status and carry-forward gates
+Review APK 0.12.0 / 14 · SHA-256 604284300fa0c20d1e152f3173bc74ec716bb683d9d61accfcf12f79966d63ec
+Stage 11 baseline 0.11.0 / 13 · SHA-256 374ef8ca9a7f731b6432a19d553e2a008835a4aff6d5a02c4f2fb39594211cd5
+Package za.co.docheng.apologiasancta.feed
+Original certificate SHA-256 c3fb9b958c790ba59ed2584be0b1756e91d3e73b4c94642eb8b90dbf959027e9
+
+HOST ONLY · Build, alignment, APK signatures, package, launcher, bridge, update metadata and static data keys checked. Chromium rendered packaged files with a simulated bridge. Migration uses old and new APK assets and simulated native preferences. Private multiplayer uses synthetic participants and Java loopback. See CHECKS.txt and MIGRATION.txt.
+
+NATIVE · NOT RUN for Stage 12. No stable replacement target was supplied. No KVM device present. No new emulator was launched or rebuilt. See EMULATOR11.txt for the previous failed health check and EMULATOR.txt for prior System UI failures and partially visible Home. No Android install, uninstall, data reset, device interaction or physical Wi-Fi traffic.
+
+OPEN before stable promotion
+• Confirm System UI and Settings stability before judging app behaviour. Recheck tower artwork, interaction, safe areas, performance, background and resume.
+• Test an in-place 13 → 14 update on a populated Feed profile. Verify UID, data directory, lesson progression, titles, bookmarks, Watch grants, notes, debate scores and recall, competition history, preferences and signed update handoff. Include older Feed upgrade coverage as prior installs permit.
+• Test the Android WebView graph with TalkBack, hardware Back, touch, zoom and orientation, plus collections after process restart, storage recovery, export and import. Check external browser handoff for cited originals.
+• Verify invitation, scoring, reconnection and isolation across two authorised physical phones on a trusted private Wi-Fi network.
+• The original Watch 0.7.1 app has its own identity. Only its simulated backup merge was tested.
+No stable promotion is recorded here.

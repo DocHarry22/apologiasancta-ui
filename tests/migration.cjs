@@ -22,12 +22,15 @@ function boot(files,passed,data={}){
  }};
 }
 (async()=>{
- if(process.argv[2].endsWith('0.10.0.apk')){
+ if(/0\.(10|11)\.0\.apk$/.test(process.argv[2])){
   let probes=0;
+  const prev=process.argv[2].endsWith('0.11.0.apk')?'0.11.0':'0.10.0';
   for(let n=0;n<=8;n++)for(const id of ['peter','john','grace','saints','firstborn','cross','christmas','nicaea']){
    const saved={},old=boot(a,n,saved);
    old.run(`state.name='Pilgrim';state.scores.grace=2;state.notes.peter='Keys';state.saved=['grace'];state.look=appearance({all:'galaxy',overrides:{home:'tower',quiz:'arena',learn:'manuscript'}});persist();location.hash='#debate/${id}'`);
    saved['apologia.watch.v1']=JSON.stringify({items:[],stars:['cross']});
+   const season=JSON.stringify({month:'2026-12',rows:[{id:'old-match',points:500,win:true,perfect:false}]});
+   saved['as.competition.v1']=season;
    const act=(ctx,r)=>ctx.run(`debate.act({round:${r},choice:${r%2}})`);
    for(let r=0;r<8;r++){
     if(r===3)old.run("debate.act({op:'assess'})");
@@ -47,10 +50,23 @@ function boot(files,passed,data={}){
      assert.equal(next.run(`state.debates.${id}.recall`),1);
      assert.equal(next.run(`state.debates.${id}.records[0].answers.join('')`),'01010101')
     }
+    now.run(`state.graph=graphLibrary.clean({last:{topic:'${id}',id:'${id}-claim'},mode:'list',collections:[{name:'Witnesses',items:[{topic:'${id}',id:'${id}-claim'}]}]});persist();exportData()`);
+    const reloaded=boot(b,n,copy);
+    assert.equal(reloaded.run("state.graph.last.id"),id+'-claim');
+    assert.equal(reloaded.run("state.graph.mode"),'list');
+    assert.equal(reloaded.run("JSON.stringify(state.debates)"),now.run("JSON.stringify(state.debates)"));
+    assert.equal(copy['as.competition.v1'],season);
+    if(r===7){
+     const merge=boot(b,n);
+     merge.run("state.graph=graphLibrary.clean({collections:[{name:'Witnesses',items:[{topic:'john',id:'john-logic'}]}]});persist()");
+     await merge.restore(now.backup(),true);await merge.restore(now.backup(),true);
+     assert.equal(merge.run('state.graph.collections[0].items.length'),2);
+     assert.equal(merge.run("state.graph.collections[0].items[1].id"),id+'-claim')
+    }
     assert.equal(now.count(),n);assert.equal(copy['apologia.watch.v1'],saved['apologia.watch.v1']);probes++;
    }
   }
-  console.log('PASS '+probes+' simulated 0.10.0 upgrades across 9 lesson counts, 8 cases and 8 debate steps, active and scored history, recall, notes, bookmarks, theme overrides and Watch storage.');
+  console.log('PASS '+probes+' simulated '+prev+' upgrades across 9 lesson counts, 8 cases and 8 debate steps, active and scored history, recall, notes, bookmarks, theme overrides, Watch storage, season preservation, research reload and collection merge.');
  }
 
  if(process.argv[2].endsWith('0.9.0.apk')){

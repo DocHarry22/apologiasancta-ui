@@ -84,7 +84,8 @@ window.appBack=()=>{
  if(sheet.open){sheet.close();return true}
  if(location.hash==='#watch/feed'){location.hash='watch';return true}
  const map=$('#mapWindow');
- if(map?.classList.contains('expanded')){map.classList.remove('expanded');return true}
+ if(map?.classList.contains('expanded')){researchMap.expand(false);return true}
+ if(map&&route()[0]==='research'&&researchMap.back())return true;
  if($('#qform')){$('[data-q="dismiss"]')?.click();return true}
  if($('[data-q="grade"]')){$('[data-q="study"]')?.click();return true}
  return false;
