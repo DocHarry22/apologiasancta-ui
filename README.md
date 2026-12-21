@@ -1,10 +1,16 @@
 # Apologia Sancta Feed · Android
 
+## Stage 13 · Offline research assistant
+
+**Development review only** · Feed 0.13.0 (15) continues [Stage 12, build 14](https://github.com/DocHarry22/apologiasancta-ui/commit/c30833c490d0c34001ee08d9c4bbc0054095cc9d). The stable updater stays on android-local at 0.11.0 (13). The signed metadata here is a local verification fixture. Review installations need a newer build number for their next normal update. Keep your installed app and its data.
+
+Choose **Research → Ask** to look up an objection or a reference. Choose **Research this objection** from a graph node to start there. Open a source to read its summary or follow it in the graph. In **Lesson** or **Quiz**, queue a draft for local review. **Today** shows the daily report.
+
+[Review APK](ApologiaSancta-0.13.0.apk) · [Scope, sources and eight host screenshots](evidence/stage13/README.md) · [Host checks](CHECKS.txt) · [Android lint](LINT13.txt) · [Migrations](MIGRATION.txt) · [Open device gates](EMULATOR13.txt) · [Review hashes](STAGE13.sha256)
+
 ## Stage 12 · Apologia Graph
 
-**Development review only** · Feed 0.12.0 (14). Based on [Stage 11](https://github.com/DocHarry22/apologiasancta-ui/commit/d21530e2abaffb87cdd55b1a612951af4da22ba6). The stable updater remains on android-local. The release metadata in this review branch is a signed test fixture for build 14. Native checks remain open.
-
-[Review APK](ApologiaSancta-0.12.0.apk) · [Graph guide and screenshots](evidence/stage12/README.md) · [Source review](evidence/stage12/SOURCES.md) · [Host checks](CHECKS.txt) · [Migrations](MIGRATION.txt) · [Native status](EMULATOR12.txt) · [Review hashes](STAGE12.sha256)
+[Stage 12 review record](https://github.com/DocHarry22/apologiasancta-ui/tree/c30833c490d0c34001ee08d9c4bbc0054095cc9d) · [Graph guide](evidence/stage12/README.md) · [Source inventory](evidence/stage12/SOURCES.md)
 
 ## Stage 11 · Private competition
 
@@ -29,7 +35,7 @@ The [room engine](src/za/co/docheng/apologiasancta/local/Game.java) owns the dec
 
 ## Stable updates only
 
-These instructions retrieve the stable channel. For the Stage 12 review use the review APK linked above.
+These instructions retrieve the stable channel. For the Stage 13 review use the review APK linked above.
 
 Feed 0.8.1, 0.9.0 and 0.10.0 users can follow the steps below. For 0.8.0, install the stable [0.11.0 build](https://raw.githubusercontent.com/DocHarry22/apologiasancta-ui/android-local/ApologiaSancta-0.11.0.apk) or run `sancta`. Choose **Update** and leave the existing app installed. The earlier 0.7.1 Watch app uses separate storage and a different key. See the transfer instructions below if you still use Watch.
 
@@ -65,7 +71,7 @@ After the first successful download, run `sancta` for the latest Feed APK. Run `
 
 The installer verifies the signed release metadata with the embedded public key, checks the APK SHA-256 and refuses older releases than its last successful download. It never uninstalls apps or clears storage. The initial script is trusted via GitHub HTTPS. To verify that bootstrap independently, compare its SHA-256 against `24540502f40c025d0d0d3a5d16cb114aa8337dbb01c54556866aff00689659d5`. Android enforces the signing identity for [subsequent updates](https://developer.android.com/google/play/app-updates).
 
-## Stage 12 review checks
+## Stage 13 review checks
 
 The **android-local** branch is the stable Feed channel. This review branch must stay separate until device checks pass. It does not share an application ID with the web project’s wrapper. Keep the branch separate from main. The supported package is `za.co.docheng.apologiasancta.feed`. The public signing fingerprint is in `signer.sha256`. Never put a signing key or password in Git.
 
@@ -73,15 +79,17 @@ Build locally using JDK 21, Android SDK platform and Build Tools 36, Python 3, N
 
 ```bash
 # Only for a fresh build in a separate checkout with the matching original signer
-# bash build.sh ApologiaSancta-0.12.0.apk && bash release.sh
-JOURNEY_UI=1 GRAPH_CAPTURE=.build/screens bash check.sh ApologiaSancta-0.12.0.apk --draw
+# bash build.sh ApologiaSancta-0.13.0.apk && bash release.sh
+JOURNEY_UI=1 DESK_CAPTURE=.build/desk GRAPH_CAPTURE=.build/screens bash check.sh ApologiaSancta-0.13.0.apk --draw
+bash tests/release.sh ApologiaSancta-0.12.0.apk
 bash tests/release.sh ApologiaSancta-0.11.0.apk
+bash tests/lint13.sh
 bash tests/installer.sh
 node tests/watch_ui.cjs
-for v in 0.11.0 0.10.0 0.9.0 0.8.1; do node tests/migration.cjs "ApologiaSancta-$v.apk" ApologiaSancta-0.12.0.apk; done
+for v in 0.12.0 0.11.0 0.10.0 0.9.0 0.8.1; do node tests/migration.cjs "ApologiaSancta-$v.apk" ApologiaSancta-0.13.0.apk; done
 ```
 
-Use Playwright and set CHROME to your Chromium executable. Test the existing review APK before rebuilding. Verify SOURCE.sha256 and STAGE12.sha256 with sha256sum -c on the unmodified checkout. Build and release scripts regenerate local files and need the original private signing material. Do not run publish.sh from a review checkout.
+Use Playwright and set CHROME to your Chromium executable. Test the existing review APK before rebuilding. Verify SOURCE.sha256 and STAGE13.sha256 with sha256sum -c on the unmodified checkout. Build and release scripts regenerate local files and need the original private signing material. Do not run publish.sh from a review checkout.
 
 `node media/render.cjs` regenerates the eight movies from the original illustrated assets, captions and score. The [source list](assets/cases.js) includes Scripture, Catechism, primary objections and historical material. See the [migration results](MIGRATION.txt). Reproduce with `node tests/migration.cjs /path/to/ApologiaSancta-0.7.1.apk ApologiaSancta-0.12.0.apk`.
 

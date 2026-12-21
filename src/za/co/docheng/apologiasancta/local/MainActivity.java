@@ -162,7 +162,10 @@ public final class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Bridge(),"Sancta");
-        if(Build.VERSION.SDK_INT>=33)BackApi.bind(this);
+        if(Build.VERSION.SDK_INT>=33){
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
+        }
         web.loadUrl(START+"#home");
     }
     private static boolean own(Uri uri){return "https".equals(uri.getScheme())&&HOST.equals(uri.getAuthority());}
@@ -171,11 +174,8 @@ public final class MainActivity extends Activity {
     }
     private void error(String text){TextView t=new TextView(this);t.setTextColor(0xffffffff);t.setPadding(44,88,44,44);t.setText(text);setContentView(t);}
     private void message(String text){runOnUiThread(()->{if(!stopped)Toast.makeText(this,text,Toast.LENGTH_LONG).show();});}
-    private static final class BackApi {
-        static void bind(MainActivity a){
-            a.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,a::back);
-        }
-    }
+    // API 26–32 fallback. API 33+ registers the platform gesture dispatcher above.
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @Override public void onBackPressed(){back();}
     private void back(){
         if(web==null){finish();return;}

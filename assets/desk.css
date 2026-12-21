@@ -1,0 +1,34 @@
+.desk,.deskOpen{color:var(--ink);font:15px/1.48 var(--body)}
+.desk{max-width:680px;margin:0 auto;padding-bottom:40px;overflow-wrap:anywhere}
+.desk h1,.desk h2,.desk label{font:700 25px/1.2 var(--serif);letter-spacing:-.024em;color:var(--ink);margin:5px 0 16px}
+.desk h2,.desk label{font-size:20px}
+.desk p,.desk ol{margin:8px 0 14px}
+.desk a,.deskOpen,.desk button,.desk summary{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:700;font-size:14px;min-height:44px;min-width:44px;cursor:pointer;scroll-margin-block:92px}
+.desk button,.deskOpen{justify-content:center;border-radius:var(--r);background:var(--tint);padding:7px 13px}
+.desk :focus-visible,.deskOpen:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.desk h1:focus,.desk h2:focus{outline:none}
+.desk .dLine,.desk .dActions,.desk dl div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.desk small,.desk label{display:block}
+.desk small{color:var(--gold);font-size:12px;font-weight:750;letter-spacing:.04em}
+.desk .dNote,.dActions span{font-size:14px;color:var(--soft)}
+.dActions span{flex:1;min-width:110px}
+.desk .dTabs{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:4px;border-radius:var(--r);padding:4px;background:var(--tint);margin:10px 0 16px}
+.desk .dTabs button{padding:4px;background:transparent;color:var(--soft)}
+.desk button[aria-pressed=true],.desk .dGo,.deskOpen{background:var(--cta);color:var(--oncta)}
+.desk .dPick,.desk .dUnit,.desk .dCard{display:block;width:100%;color:var(--ink);text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:15px;margin:10px 0}
+.desk .dPick{display:flex;justify-content:space-between;font-size:15px}
+.dPick svg,.desk a svg{flex:none}
+.desk .dPick small{margin-bottom:4px}
+.desk textarea{width:100%;resize:vertical;font:16px/1.5 var(--body);padding:10px;background:var(--paper);border-radius:var(--r);border:1px solid var(--rule);color:var(--ink);margin-bottom:7px}
+.desk textarea::placeholder{color:var(--soft);opacity:1}
+.desk .dUnit{padding-block:6px}
+.desk summary{display:flex;justify-content:space-between;width:100%;font-size:15px;list-style:none}
+.desk summary::-webkit-details-marker{display:none}
+.desk summary:after{content:'+';font-size:19px}
+.desk details[open]>summary:after{content:'−'}
+.desk .dRef,.desk dl div{border-top:1px solid var(--rule);margin-top:6px}
+.desk .dRef summary{font-size:14px;color:var(--ink)}
+.desk dl div{padding:7px 0}
+.desk dd{font-weight:750;color:var(--brand);margin:0}
+:root:is([data-size=large],[data-size=larger]) .desk,:root:is([data-size=large],[data-size=larger]) .desk :is(button,summary,a,textarea,.dNote){font-size:18px}
+@media(max-width:370px){.desk .dCard,.desk .dUnit,.desk .dPick{padding-inline:10px}.deskOpen{padding-inline:8px}}

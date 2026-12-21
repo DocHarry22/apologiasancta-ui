@@ -1,0 +1,17 @@
+Stage 13 · Android verification status · 21 December 2026
+Feed 0.13.0 (15) · za.co.docheng.apologiasancta.feed
+APK SHA-256 abb8906373fab36d9643a388bb392cc9580bbf9d470443ce3909ee87aea86bdd
+Original certificate SHA-256 c3fb9b958c790ba59ed2584be0b1756e91d3e73b4c94642eb8b90dbf959027e9
+
+Inventory
+adb devices returned no attached targets. emulator -list-avds returned only Sancta10. No /dev/kvm.
+The same System UI instability and partial interaction evidence described in EMULATOR.txt, EMULATOR11.txt and EMULATOR12.txt remain unresolved. No replacement stable target. No repeated recovery, AVD creation, install, uninstall, reset, external handoff or physical network test.
+
+Host evidence
+The build, signature checks against builds 14 and 13, simulated metadata and installer, migration with APK scripts, desktop Java loopback and Chromium with a stub bridge do not exercise Android UI or device storage. Screenshots in evidence/stage13 are host captures.
+
+Open before stable promotion
+• On a stable authorised target confirm System UI and Settings health. Check real WebView crypto availability, source verification, keyboard, TalkBack, Back on API 26–32 and API 33+, rotation, edge insets, touch targets, tower, Watch and debate across phone and tablet layouts. Verify pause, restart and queue persistence.
+• Check populated Feed 14 to 15 and stable 13 to 15 in place. Preserve UID, directory, study profile, titles, saved notes, scores, debate recall, graph collections, media permissions, private room history and updater. Verify actual installer and source handoff under user control. Watch 0.7.1 remains a separate backup-only source.
+• Check private Wi-Fi joining, interruption, reconnect, scoring and isolation across two authorised phones. No live account, public match or device traffic was used.
+• Preserve stable android-local at build 13 pending device evidence. Build 15 is a development review. A lower version code cannot update it in place.

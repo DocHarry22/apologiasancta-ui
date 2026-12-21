@@ -29,11 +29,13 @@ const researchMap=(()=>{
   return [50+dx+u*scale*50,50+dy+v*scale*50,scale]
  }
  function markup(){
+  if(route()[1]==="ask")return researchDesk.markup();
   const [,t,id=t]=route(),last=state.graph?.last;
   const dest=graphLibrary.valid({id,topic:t})?{id,topic:t}:last||{id:'john',topic:'john'};
   if(current!==dest.id||topic!==dest.topic){reset();trail=[];page=0;section=dest.id===dest.topic?'evidence':'answer'}
   current=dest.id;topic=dest.topic;depth=state.graph?.mode!=='2';listMode=state.graph?.mode==='list';
   return `<article class="observatory"><div class="gTools"><div class="search">${icon('search',19)}<input type="search" id="mapFind" placeholder="Search claims, verses or writers" aria-label="Search the graph" autocomplete="off" aria-controls="mapHits"></div>
+  <a class="deskOpen" href="#research/ask/${topic}/${current}" aria-label="Ask the research assistant">Ask</a>
   ${control('browse','Browse topics and timeline',icon('book',19))}</div>
   <div id="mapHits" hidden></div><div class="mapWindow" id="mapWindow">
   <div class="line mapHeader"><h1>Apologia Graph</h1><div class="rankSwitch">${['2','3','list'].map(k=>`<button data-map="${k}">${k==='list'?'List':k+'D'}</button>`).join('')}</div>
@@ -110,6 +112,7 @@ const researchMap=(()=>{
   $('#mapPanel').innerHTML=intro+`<div class="gGuide"><button data-map="path">${pos<0?'Study path':'Step '+(pos+1)+' of '+path.length}</button>
     <button data-map="visit" data-id="${next}">${esc(pos<0?'Back to '+c.tag:catalog.get(next).title)} ${icon('next',15)}</button></div>`+tabs+content+
    `<div class="gEnd">${jump(catalog.get(topic+'-compare'),'Compare views')}${jump(catalog.get(topic+'-logic'),'Test the reasoning')}
+    <a class="link" href="#research/ask/${topic}/${current}/case">Research this objection ${icon("research",18)}</a>
     <a class="link" href="#case/${topic}/research">Open full case ${icon('arrow',18)}</a><a class="link" href="#debate/${topic}">Practise this debate ${icon('reply',18)}</a>
     <button class="link" data-map="browse">All topics and timeline ${icon('book',18)}</button></div>`;
   $('#gStatus').textContent=name(n)+' · '+links.length+' links'
@@ -149,6 +152,7 @@ const researchMap=(()=>{
   sheet.querySelectorAll?.('[data-map="visit"]').forEach(b=>b.onclick=()=>visit(b.dataset.id,b.dataset.topic))
  }
  function mount(){
+  if(route()[1]==="ask")return researchDesk.mount();
   const box=$('#mapWindow'),space=$('#space'),find=$('#mapFind'),hits=$('#mapHits');
   const pointers=new Map();let shifted=false;
   const distance=()=>{const [a,b]=Array.from(pointers.values());return Math.hypot(a.x-b.x,a.y-b.y)};

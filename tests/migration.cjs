@@ -22,11 +22,12 @@ function boot(files,passed,data={}){
  }};
 }
 (async()=>{
- if(/0\.(10|11)\.0\.apk$/.test(process.argv[2])){
+ if(/0\.(10|11|12)\.0\.apk$/.test(process.argv[2])){
   let probes=0;
-  const prev=process.argv[2].endsWith('0.11.0.apk')?'0.11.0':'0.10.0';
+  const prev=process.argv[2].endsWith("0.12.0.apk")?"0.12.0":process.argv[2].endsWith('0.11.0.apk')?'0.11.0':'0.10.0';
   for(let n=0;n<=8;n++)for(const id of ['peter','john','grace','saints','firstborn','cross','christmas','nicaea']){
    const saved={},old=boot(a,n,saved);
+   if(prev==="0.12.0")old.run('state.graph=graphLibrary.clean({last:{topic:"john",id:"jn17"},mode:"list",collections:[{name:"Private study",items:[{id:"mt16",topic:"peter"}]}]});persist()');
    old.run(`state.name='Pilgrim';state.scores.grace=2;state.notes.peter='Keys';state.saved=['grace'];state.look=appearance({all:'galaxy',overrides:{home:'tower',quiz:'arena',learn:'manuscript'}});persist();location.hash='#debate/${id}'`);
    saved['apologia.watch.v1']=JSON.stringify({items:[],stars:['cross']});
    const season=JSON.stringify({month:'2026-12',rows:[{id:'old-match',points:500,win:true,perfect:false}]});

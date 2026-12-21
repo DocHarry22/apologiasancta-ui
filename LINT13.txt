@@ -1,0 +1,47 @@
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+PASS JavaScript syntax checked in assets and tests
+lint: version 8.13.2
+../src/za/co/docheng/apologiasancta/local/MainActivity.java:109: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+                        int id=getResources().getIdentifier(file.substring(5,file.length()-4),"raw",getPackageName());
+                                              ~~~~~~~~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:157: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+                int res=getResources().getIdentifier(source.substring(5),"raw",getPackageName());
+                                       ~~~~~~~~~~~~~
+../src/za/co/docheng/apologiasancta/local/MainActivity.java:84: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
+        settings.setJavaScriptEnabled(true);
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:88: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
+        WebSettings s=frame.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+AndroidManifest.xml:10: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+        android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false"
+                                                             ~~~~~
+../res/raw/christmas.mp4: Warning: The resource R.raw.christmas appears to be unused [UnusedResources]
+../res/raw/cross.mp4: Warning: The resource R.raw.cross appears to be unused [UnusedResources]
+../res/raw/firstborn.mp4: Warning: The resource R.raw.firstborn appears to be unused [UnusedResources]
+../res/raw/grace.mp4: Warning: The resource R.raw.grace appears to be unused [UnusedResources]
+../res/raw/john.mp4: Warning: The resource R.raw.john appears to be unused [UnusedResources]
+../res/raw/nicaea.mp4: Warning: The resource R.raw.nicaea appears to be unused [UnusedResources]
+../res/raw/peter.mp4: Warning: The resource R.raw.peter appears to be unused [UnusedResources]
+../res/raw/saints.mp4: Warning: The resource R.raw.saints appears to be unused [UnusedResources]
+../res/drawable-nodpi/crest.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:113: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                if(r.isForMainFrame()){v.setVisibility(View.GONE);status.setText("Couldn’t load this player. Check your connection or tap Open original.");}
+                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:135: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            public void onProgressChanged(SeekBar b,int n,boolean user){if(user)time.setText(clock(n)+" / "+clock(duration));}
+                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:171: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        if(width<=0||height<=0){status.setText("♫\n\n"+title);return;}
+                                               ~~~~~~~~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:191: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        player.seekTo(ms,MediaPlayer.SEEK_CLOSEST);bar.setProgress(ms);if(!player.isPlaying())toggle.setText("Play");
+                                                                                                             ~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:200: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        player.start();stage.setKeepScreenOn(true);toggle.setText("Pause");
+                                                                  ~~~~~~~
+../src/za/co/docheng/apologiasancta/local/WatchActivity.java:218: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            bar.setProgress(ms);time.setText(clock(ms)+" / "+clock(duration));
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+0 errors, 20 warnings
